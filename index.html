@@ -5,15 +5,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#35151c">
-<meta name="description" content="Undangan Pawiwahan Gede dan Ayu">
-<title>Wedding Invitation | Gede & Ayu</title>
+<meta name="description" content="Undangan Pawiwahan Pageh dan Ichita">
+<title>Upacara Pawiwahan | Pageh Widiastra & Ichita Dewi</title>
 
 <style>
 :root {
-  --maroon: #35151c;
-  --gold: #c6a15b;
-  --ivory: #f7f0e4;
-  --brown: #674638;
+  --maroon: #344E41;
+  --gold: #C6A15B;
+  --ivory: #F6F3E9;
+  --brown: #665C49;
+
+  --sage: #A3B18A;
+  --forest: #283D32;
+  --light-sage: #DDE5D2;
 }
 
 * {
@@ -47,10 +51,10 @@ p {
 
 button, .btn {
   display: inline-block;
-  background: var(--gold);
-  color: var(--maroon);
+  background: var(--sage);
+  color: var(--forest);
   padding: 13px 25px;
-  border: none;
+  border: 1px solid var(--gold);
   border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
@@ -64,9 +68,14 @@ button, .btn {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
   background:
-    linear-gradient(#35151caa,#35151cbb),
+    linear-gradient(
+      rgba(40,61,50,0.78),
+      rgba(40,61,50,0.85)
+    ),
     url("assets/cover.jpg") center/cover;
+
   color: white;
   padding: 30px 20px;
 }
@@ -84,14 +93,17 @@ button, .btn {
 .hero p { color: white; }
 
 .section-dark {
-  background: var(--maroon);
-  color: white;
+  background: var(--forest);
+  color: var(--ivory);
 }
 
-.section-dark h2 { color: var(--gold); }
+.section-dark h2 {
+  color: var(--gold);
+}
 
 .section-light {
   background: var(--ivory);
+  color: var(--brown);
 }
 
 .ornament {
@@ -130,13 +142,13 @@ button, .btn {
 }
 
 .time {
-  background: var(--gold);
-  color: var(--maroon);
+  background: var(--sage);
+  color: var(--forest);
   padding: 18px;
   min-width: 75px;
   border-radius: 12px;
+  border: 1px solid var(--gold);
 }
-
 .time strong {
   display: block;
   font-size: 25px;
@@ -180,7 +192,7 @@ input, select, textarea {
 }
 
 footer {
-  background: var(--maroon);
+  background: var(--forest);
   color: var(--gold);
   padding: 40px 20px;
 }
