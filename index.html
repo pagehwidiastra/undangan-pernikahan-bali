@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35151c">
+<meta name="description" content="Undangan Pawiwahan Gede dan Ayu">
+<title>Wedding Invitation | Gede & Ayu</title>
+
+<style>
+:root {
+  --maroon: #35151c;
+  --gold: #c6a15b;
+  --ivory: #f7f0e4;
+  --brown: #674638;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Georgia, serif;
+  background: var(--ivory);
+  color: var(--brown);
+  text-align: center;
+}
+
+section {
+  padding: 75px 20px;
+}
+
+h1, h2 {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+button, .btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--maroon);
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(#35151caa,#35151cbb),
+    url("assets/cover.jpg") center/cover;
+  color: white;
+  padding: 30px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  margin: 20px 0;
+}
+
+.hero .small {
+  letter-spacing: 5px;
+  color: var(--gold);
+}
+
+.hero p { color: white; }
+
+.section-dark {
+  background: var(--maroon);
+  color: white;
+}
+
+.section-dark h2 { color: var(--gold); }
+
+.section-light {
+  background: var(--ivory);
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.couple {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 35px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.person {
+  width: min(100%, 320px);
+}
+
+.person img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 160px 160px 15px 15px;
+  border: 4px solid var(--gold);
+  margin-bottom: 20px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.time {
+  background: var(--gold);
+  color: var(--maroon);
+  padding: 18px;
+  min-width: 75px;
+  border-radius: 12px;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+}
+
+.event {
+  max-width: 650px;
+  margin: auto;
+  border: 1px solid var(--gold);
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+form {
+  max-width: 450px;
+  margin: auto;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font: inherit;
+}
+
+footer {
+  background: var(--maroon);
+  color: var(--gold);
+  padding: 40px 20px;
+}
+
+#musicButton {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+}
+
+@media(max-width:600px) {
+  .gallery img { height: 170px; }
+  section { padding: 55px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<section class="hero" id="home">
+  <p class="small">OM SWASTYASTU</p>
+  <p>The Wedding Of</p>
+  <h1>Gede & Ayu</h1>
+  <p>01 Januari 2027</p>
+  <p>Kepada Yth.</p>
+  <h2 id="guestName">Tamu Undangan</h2>
+  <button onclick="openInvitation()">BUKA UNDANGAN</button>
+</section>
+
+<!-- OPENING -->
+<section class="section-light" id="opening">
+  <div class="ornament">❖ ✦ ❖</div>
+  <h2>Om Swastyastu</h2>
+  <p>
+    Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
+    kami bermaksud menyelenggarakan upacara Pawiwahan
+    dan mengundang Bapak/Ibu/Saudara/i untuk hadir
+    serta memberikan doa restu.
+  </p>
+</section>
+
+<!-- COUPLE -->
+<section class="section-dark">
+  <div class="ornament">✦ ❖ ✦</div>
+  <h2>Mempelai</h2>
+
+  <div class="couple">
+    <div class="person">
+      <img src="assets/mempelai-pria.jpg" alt="Mempelai pria">
+      <h2>Gede Pageh</h2>
+      <p>Putra dari</p>
+      <p>Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+    </div>
+
+    <div class="person">
+      <img src="assets/mempelai-wanita.jpg" alt="Mempelai wanita">
+      <h2>Ayu [Nama]</h2>
+      <p>Putri dari</p>
+      <p>Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section-light">
+  <h2>Menuju Hari Bahagia</h2>
+  <div class="countdown">
+    <div class="time"><strong id="days">0</strong>Hari</div>
+    <div class="time"><strong id="hours">0</strong>Jam</div>
+    <div class="time"><strong id="minutes">0</strong>Menit</div>
+    <div class="time"><strong id="seconds">0</strong>Detik</div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="section-dark">
+  <div class="ornament">❖ ✦ ❖</div>
+  <h2>Upacara Pawiwahan</h2>
+
+  <div class="event">
+    <h2>01 Januari 2027</h2>
+    <p>Waktu: 10.00 WITA</p>
+    <p>Tempat: [Nama Tempat Acara]</p>
+    <p>Alamat: [Alamat Lengkap]</p>
+
+    <a class="btn"
+       href="https://maps.google.com/?q=Gianyar+Bali"
+       target="_blank" rel="noopener">
+       LIHAT LOKASI
+    </a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-light">
+  <h2>Our Gallery</h2>
+
+  <div class="gallery">
+    <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
+    <img src="assets/gallery2.jpg" alt="Foto prewedding 2">
+    <img src="assets/gallery3.jpg" alt="Foto prewedding 3">
+    <img src="assets/gallery4.jpg" alt="Foto prewedding 4">
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section-dark">
+  <h2>Konfirmasi Kehadiran</h2>
+  <p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+
+  <a class="btn"
+     href="https://forms.gle/GANTI_LINK_FORM"
+     target="_blank" rel="noopener">
+     ISI RSVP
+  </a>
+</section>
+
+<!-- WEDDING GIFT -->
+<section class="section-light">
+  <h2>Wedding Gift</h2>
+  <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
+  <p>Apabila berkenan memberikan tanda kasih:</p>
+  <p>Bank: [Nama Bank]</p>
+  <p>No. Rekening: [Nomor Rekening]</p>
+  <p>Atas Nama: [Nama Pemilik]</p>
+</section>
+
+<footer>
+  <div class="ornament">❖ ✦ ❖</div>
+  <h2>Gede & Ayu</h2>
+  <p>Terima kasih atas doa dan restu Anda.</p>
+  <p>Om Shanti Shanti Shanti Om</p>
+</footer>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="assets/musik-bali.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()">♫</button>
+
+<script>
+const weddingDate = new Date("2027-01-01T10:00:00+08:00");
+
+function updateCountdown() {
+  const diff = weddingDate.getTime() - Date.now();
+
+  if (diff <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "0";
+    });
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor((diff % 86400000) / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((diff % 3600000) / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((diff % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function openInvitation() {
+  document.getElementById("opening").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("to");
+
+if (guest) {
+  document.getElementById("guestName").textContent =
+    decodeURIComponent(guest.replace(/\+/g, " "));
+}
+
+const music = document.getElementById("bgMusic");
+
+async function toggleMusic() {
+  try {
+    if (music.paused) {
+      await music.play();
+      document.getElementById("musicButton").textContent = "Ⅱ";
+    } else {
+      music.pause();
+      document.getElementById("musicButton").textContent = "♫";
+    }
+  } catch (error) {
+    alert("Musik belum dapat diputar. Periksa file musik.");
+  }
+}
+</script>
+
+</body>
+</html>
