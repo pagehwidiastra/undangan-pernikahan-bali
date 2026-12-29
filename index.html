@@ -334,12 +334,20 @@ footer {
   <p>Om Shanti Shanti Shanti Om</p>
 </footer>
 
+
 <!-- MUSIC -->
-<audio id="bgMusic" loop>
-  <source src="assets/musik1" type="audio/mpeg">
+<audio id="bgMusic" loop preload="auto">
+  <source src="./assets/musik1.mp3" type="audio/mpeg">
+  Browser Anda tidak mendukung pemutar audio.
 </audio>
 
-<button id="musicButton" onclick="toggleMusic()">♫</button>
+<button id="musicButton"
+        type="button"
+        onclick="toggleMusic()"
+        aria-label="Putar musik">
+  ♫
+</button>
+
 
 <script>
 const weddingDate = new Date("2027-01-01T10:00:00+08:00");
@@ -384,21 +392,27 @@ if (guest) {
     decodeURIComponent(guest.replace(/\+/g, " "));
 }
 
+
 const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
 
 async function toggleMusic() {
   try {
     if (music.paused) {
       await music.play();
-      document.getElementById("musicButton").textContent = "Ⅱ";
+      musicButton.textContent = "Ⅱ";
+      musicButton.setAttribute("aria-label", "Jeda musik");
     } else {
       music.pause();
-      document.getElementById("musicButton").textContent = "♫";
+      musicButton.textContent = "♫";
+      musicButton.setAttribute("aria-label", "Putar musik");
     }
   } catch (error) {
-    alert("Musik belum dapat diputar. Periksa file musik.");
+    console.error("Kesalahan pemutar musik:", error);
+    alert("Musik gagal diputar. Periksa file musik dan formatnya.");
   }
 }
+
 </script>
 
 </body>
