@@ -6,13 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#283D32">
 <meta name="description" content="Undangan Pawiwahan Pageh Widiastra dan Ichita Dewi">
-
 <title>Upacara Pawiwahan | Pageh Widiastra & Ichita Dewi</title>
 
-<!-- FONT -->
+<!-- Balinese font and elegant typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Balinese:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+Balinese&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -23,7 +22,6 @@
   --gold: #C6A15B;
   --ivory: #F6F3E9;
   --brown: #665C49;
-  --white: #FFFFFF;
 }
 
 * {
@@ -37,7 +35,7 @@ html {
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   background: var(--ivory);
   color: var(--brown);
   text-align: center;
@@ -46,133 +44,119 @@ body {
 
 section {
   position: relative;
-  padding: 85px 20px;
+  padding: 90px 20px;
   overflow: hidden;
 }
 
 h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
 }
 
-h1, h2 {
-  color: var(--gold);
-  margin-bottom: 20px;
+h1 {
+  font-size: clamp(40px, 8vw, 76px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin-bottom: 22px;
 }
 
 p {
-  line-height: 1.9;
+  font-size: 19px;
+  line-height: 1.8;
   margin: 12px 0;
-  font-size: 14px;
 }
 
 button, .btn {
   display: inline-block;
   background: var(--sage);
   color: var(--deep);
-  padding: 14px 28px;
+  padding: 14px 30px;
   border: 1px solid var(--gold);
-  border-radius: 30px;
+  border-radius: 40px;
   text-decoration: none;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
   cursor: pointer;
   margin-top: 20px;
-  transition: .35s ease;
+  transition: .3s ease;
 }
 
 button:hover, .btn:hover {
   background: var(--gold);
-  color: var(--deep);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px #00000025;
+  box-shadow: 0 8px 25px #0003;
 }
 
-/* =========================
-   ANIMASI UKIRAN BALI
-========================= */
+/* BALINESE SVG ORNAMENT */
 
-.balinese-ornament {
-  width: min(330px, 85%);
-  height: 75px;
-  margin: 15px auto 25px;
+.bali-ornament {
+  width: min(90%, 520px);
+  height: 100px;
+  margin: 0 auto 20px;
   overflow: visible;
 }
 
-.balinese-ornament svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.carving {
+.bali-ornament path,
+.bali-ornament circle {
   fill: none;
   stroke: var(--gold);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 500;
-  stroke-dashoffset: 500;
-  animation: drawCarving 4s ease forwards, carvingGlow 3s ease-in-out 4s infinite alternate;
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: drawOrnament 5s ease forwards,
+             ornamentGlow 4s ease-in-out infinite alternate;
 }
 
-.carving-fill {
-  fill: none;
+.bali-ornament .center-line {
   stroke: var(--sage);
-  stroke-width: 1;
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  animation: drawCarving 4s ease 1s forwards;
+  stroke-width: 2;
 }
 
-@keyframes drawCarving {
-  to {
-    stroke-dashoffset: 0;
-  }
+@keyframes drawOrnament {
+  to { stroke-dashoffset: 0; }
 }
 
-@keyframes carvingGlow {
+@keyframes ornamentGlow {
   from { opacity: .65; }
   to { opacity: 1; }
 }
 
-.ornament-divider {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  margin: 25px auto;
+/* DECORATIVE FRAME */
+
+.decorative-frame {
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #C6A15B88;
+  pointer-events: none;
+}
+
+.decorative-frame::before,
+.decorative-frame::after {
+  content: "❖";
+  position: absolute;
   color: var(--gold);
-  font-size: 22px;
+  font-size: 25px;
+  background: transparent;
 }
 
-.ornament-divider::before,
-.ornament-divider::after {
-  content: "";
-  width: 65px;
-  height: 1px;
-  background: var(--gold);
+.decorative-frame::before {
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* =========================
-   AKSARA BALI
-========================= */
-
-.balinese-script {
-  font-family: 'Noto Sans Balinese', serif;
-  font-size: clamp(24px, 5vw, 38px);
-  color: var(--gold);
-  line-height: 1.8;
-  margin: 15px 0;
-  letter-spacing: 2px;
-  text-shadow: 0 2px 10px #00000025;
+.decorative-frame::after {
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* =========================
-   COVER
-========================= */
+/* HERO */
 
 .hero {
   min-height: 100vh;
@@ -180,108 +164,111 @@ button:hover, .btn:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   background:
     linear-gradient(
-      rgba(29,48,39,.83),
-      rgba(29,48,39,.91)
+      rgba(25, 43, 34, .76),
+      rgba(25, 43, 34, .88)
     ),
-    url("assets/cover1.jpg") center/cover;
-
+    url("assets/cover1.jpg") center/cover no-repeat;
   color: white;
-  padding: 45px 20px;
+  padding: 65px 25px;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
   width: 100%;
-  max-width: 850px;
+  height: 100px;
+  background-repeat: repeat-x;
+  background-size: 180px 100px;
+  opacity: .75;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100'%3E%3Cpath d='M0 50 Q30 0 60 50 T120 50 T180 50 M0 60 Q30 10 60 60 T120 60 T180 60' fill='none' stroke='%23C6A15B' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.hero::before {
+  top: 0;
+}
+
+.hero::after {
+  bottom: 0;
+  transform: rotate(180deg);
 }
 
 .hero .small {
-  letter-spacing: 5px;
+  letter-spacing: 6px;
   color: var(--gold);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 17px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 8vw, 75px);
-  line-height: 1.1;
-  margin: 22px 0;
   color: var(--ivory);
+  margin: 25px 0;
+  text-shadow: 0 4px 15px #0008;
 }
 
 .hero p {
   color: var(--ivory);
 }
 
-.hero-date {
-  color: var(--gold) !important;
-  letter-spacing: 4px;
-  font-size: 13px;
+.balinese-script {
+  font-family: 'Noto Sans Balinese', sans-serif;
+  font-size: clamp(23px, 5vw, 38px);
+  color: var(--gold);
+  margin: 12px 0 20px;
+  line-height: 1.8;
 }
 
-.hero .balinese-script {
-  margin: 5px 0 15px;
-}
-
-.hero .balinese-ornament {
-  margin-bottom: 25px;
-}
-
-.hero-bottom {
-  margin-top: 30px;
-}
-
-/* =========================
-   SECTION
-========================= */
+/* SECTIONS */
 
 .section-dark {
   background:
-    radial-gradient(circle at center, #344E41 0%, #283D32 70%);
+    radial-gradient(ellipse at center, #354F40 0%, var(--forest) 75%);
   color: var(--ivory);
-}
-
-.section-light {
-  background: var(--ivory);
-  color: var(--brown);
 }
 
 .section-dark h2 {
   color: var(--gold);
 }
 
+.section-light {
+  background:
+    radial-gradient(ellipse at center, #fffdf5 0%, var(--ivory) 100%);
+  color: var(--brown);
+}
+
 .section-light h2 {
   color: var(--forest);
 }
 
-.section-title {
-  font-size: clamp(30px, 5vw, 43px);
-  letter-spacing: 1px;
+.ornament {
+  color: var(--gold);
+  font-size: 30px;
+  letter-spacing: 8px;
+  margin-bottom: 15px;
 }
 
-/* =========================
-   OPENING
-========================= */
+/* OPENING */
 
-.opening-text {
-  max-width: 750px;
+.opening-content {
+  max-width: 780px;
   margin: auto;
 }
 
-/* =========================
-   COUPLE
-========================= */
+.opening-content p {
+  font-size: 21px;
+}
+
+/* COUPLE */
 
 .couple {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 55px;
+  gap: 45px;
   max-width: 950px;
   margin: 35px auto 0;
 }
@@ -290,184 +277,112 @@ button:hover, .btn:hover {
   width: min(100%, 340px);
 }
 
-.photo-frame {
-  position: relative;
-  padding: 9px;
-  border: 1px solid var(--gold);
-  border-radius: 180px 180px 15px 15px;
-  margin-bottom: 25px;
-}
-
-.photo-frame::before {
-  content: "❖";
-  position: absolute;
-  top: -17px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--gold);
-  font-size: 25px;
-  z-index: 2;
-}
-
 .person img {
-  display: block;
   width: 100%;
-  height: 380px;
+  height: 400px;
   object-fit: cover;
-  border-radius: 170px 170px 10px 10px;
-  border: 3px solid var(--gold);
+  border-radius: 180px 180px 15px 15px;
+  border: 5px solid var(--gold);
+  padding: 5px;
+  background: var(--sage);
+  margin-bottom: 20px;
+  box-shadow: 0 15px 35px #0004;
 }
 
 .person h2 {
-  font-size: 27px;
-  line-height: 1.2;
+  font-size: 29px;
 }
 
-.person p {
-  color: var(--ivory);
-}
-
-/* =========================
-   COUNTDOWN
-========================= */
+/* COUNTDOWN */
 
 .countdown {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 15px;
-  margin-top: 35px;
+  margin-top: 30px;
 }
 
 .time {
-  background: var(--light-sage);
-  color: var(--forest);
-  padding: 20px 15px;
-  min-width: 90px;
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 20px;
+  min-width: 95px;
   border-radius: 12px;
   border: 1px solid var(--gold);
-  box-shadow: 0 5px 15px #283D3210;
+  box-shadow: 0 8px 20px #283D3218;
 }
 
 .time strong {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
-  line-height: 1.2;
+  font-size: 32px;
+  color: var(--gold);
 }
 
-/* =========================
-   EVENT
-========================= */
+/* EVENT */
 
 .event {
-  max-width: 680px;
-  margin: auto;
+  max-width: 700px;
+  margin: 30px auto 0;
   border: 1px solid var(--gold);
-  padding: 35px 25px;
-  border-radius: 15px;
-  background: #FFFFFF08;
-  position: relative;
-}
-
-.event::before,
-.event::after {
-  content: "❖";
-  color: var(--gold);
-  font-size: 23px;
-  position: absolute;
-}
-
-.event::before {
-  top: 12px;
-  left: 15px;
-}
-
-.event::after {
-  bottom: 12px;
-  right: 15px;
+  padding: 40px 25px;
+  border-radius: 18px;
+  background: #ffffff08;
+  box-shadow: 0 10px 30px #0002;
 }
 
 .event h2 {
-  font-size: 32px;
+  font-size: 35px;
 }
 
-.event p {
-  color: var(--ivory);
-}
-
-/* =========================
-   GALLERY
-========================= */
+/* GALLERY */
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  gap: 18px;
   max-width: 900px;
-  margin: 30px auto;
-}
-
-.gallery-item {
-  overflow: hidden;
-  border: 1px solid var(--gold);
-  padding: 5px;
-  border-radius: 12px;
+  margin: 35px auto 0;
 }
 
 .gallery img {
-  display: block;
   width: 100%;
-  height: 260px;
+  height: 280px;
   object-fit: cover;
-  border-radius: 8px;
-  transition: transform .6s ease;
+  border-radius: 12px;
+  border: 3px solid var(--gold);
+  transition: transform .5s ease, filter .5s ease;
 }
 
-.gallery-item:hover img {
-  transform: scale(1.06);
+.gallery img:hover {
+  transform: scale(1.035);
+  filter: brightness(1.08);
 }
 
-/* =========================
-   RSVP & GIFT
-========================= */
+/* GIFT */
 
 .gift-card {
-  max-width: 500px;
+  max-width: 550px;
   margin: 25px auto;
-  padding: 30px;
   border: 1px solid var(--gold);
   border-radius: 15px;
-  background: #FFFFFF60;
+  padding: 25px;
+  background: white;
 }
 
-.gift-card p {
-  margin: 8px;
-}
-
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 footer {
   background: var(--deep);
   color: var(--ivory);
   padding: 65px 20px;
-  border-top: 2px solid var(--gold);
 }
 
 footer h2 {
-  font-size: 35px;
   color: var(--gold);
 }
 
-footer p {
-  font-size: 12px;
-}
-
-/* =========================
-   MUSIC BUTTON
-========================= */
+/* MUSIC BUTTON */
 
 #musicButton {
   position: fixed;
@@ -475,14 +390,15 @@ footer p {
   bottom: 20px;
   z-index: 100;
   border-radius: 50%;
-  width: 55px;
-  height: 55px;
+  width: 58px;
+  height: 58px;
   padding: 0;
   margin: 0;
-  font-size: 21px;
-  background: var(--sage);
-  border: 2px solid var(--gold);
-  box-shadow: 0 5px 20px #00000035;
+  background: var(--gold);
+  color: var(--deep);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 5px 20px #0005;
+  font-size: 23px;
 }
 
 #musicButton.playing {
@@ -490,64 +406,53 @@ footer p {
 }
 
 @keyframes musicPulse {
-  0% { box-shadow: 0 0 0 0 #C6A15B70; }
-  70% { box-shadow: 0 0 0 13px #C6A15B00; }
-  100% { box-shadow: 0 0 0 0 #C6A15B00; }
+  0%, 100% {
+    box-shadow: 0 0 0 0 #C6A15B77;
+  }
+  50% {
+    box-shadow: 0 0 0 12px #C6A15B00;
+  }
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* SCROLL ANIMATION */
 
-@media(max-width:600px) {
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
   section {
-    padding: 65px 18px;
-  }
-
-  .hero {
-    min-height: 100svh;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero .small {
-    letter-spacing: 3px;
-  }
-
-  .balinese-ornament {
-    width: 270px;
-    height: 60px;
-  }
-
-  .couple {
-    gap: 45px;
-  }
-
-  .person img {
-    height: 350px;
-  }
-
-  .gallery {
-    gap: 9px;
+    padding: 65px 16px;
   }
 
   .gallery img {
     height: 170px;
   }
 
+  .person img {
+    height: 340px;
+  }
+
   .time {
     min-width: 72px;
-    padding: 14px 9px;
+    padding: 15px 10px;
   }
 
   .time strong {
-    font-size: 27px;
+    font-size: 25px;
   }
 
-  .event {
-    padding: 35px 18px;
+  .hero h1 {
+    font-size: 42px;
   }
 }
 
@@ -556,7 +461,7 @@ footer p {
   *::before,
   *::after {
     animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -565,382 +470,244 @@ footer p {
 
 <body>
 
-<!-- =========================
-     COVER / HALAMAN PEMBUKA
-========================= -->
-
+<!-- COVER -->
 <section class="hero" id="home">
+  <div class="decorative-frame"></div>
 
-  <div class="hero-content">
+  <div class="ornament">❖ ✦ ❖</div>
 
-    <div class="balinese-ornament">
-      <svg viewBox="0 0 330 75" aria-hidden="true">
-        <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-        <path class="carving-fill" d="M165 58 C145 38 130 20 110 24 C90 28 82 12 65 12 M165 58 C185 38 200 20 220 24 C240 28 248 12 265 12"/>
-        <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-        <path class="carving-fill" d="M165 20 C155 30 155 43 165 53 C175 43 175 30 165 20Z"/>
-      </svg>
-    </div>
-
-    <p class="small">OM SWASTYASTU</p>
-
-    <div class="balinese-script">ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ</div>
-
-    <p>Upacara Pawiwahan</p>
-
-    <h1>Pageh Widiastra<br>& Ichita Dewi</h1>
-
-    <div class="ornament-divider">❖</div>
-
-    <p class="hero-date">28 OKTOBER 2027</p>
-
-    <div class="hero-bottom">
-      <p>Kepada Yth.</p>
-      <h2 id="guestName">Tamu Undangan</h2>
-      <button onclick="openInvitation()">BUKA UNDANGAN</button>
-    </div>
-
-    <div class="balinese-ornament">
-      <svg viewBox="0 0 330 75" aria-hidden="true">
-        <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-        <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-        <path class="carving-fill" d="M165 20 C155 30 155 43 165 53 C175 43 175 30 165 20Z"/>
-      </svg>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- =========================
-     OPENING
-========================= -->
-
-<section class="section-light" id="opening">
-
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
-
-  <h2 class="section-title">Om Swastyastu</h2>
-
+  <p class="small">OM SWASTYASTU</p>
   <div class="balinese-script">ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ</div>
 
-  <div class="ornament-divider">❖</div>
+  <p>Upacara Pawiwahan</p>
 
-  <p class="opening-text">
-    Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
-    kami bermaksud menyelenggarakan upacara Pawiwahan
-    dan mengundang Bapak/Ibu/Saudara/i untuk hadir
-    serta memberikan doa restu.
-  </p>
+  <h1>Pageh Widiastra<br>& Ichita Dewi</h1>
 
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C220 5 180 5 155 40 C130 75 100 70 80 50 C60 30 40 35 25 50"/>
+    <path d="M250 50 C280 5 320 5 345 40 C370 75 400 70 420 50 C440 30 460 35 475 50"/>
+    <path d="M250 50 C230 80 210 90 190 65 C170 40 145 40 130 55"/>
+    <path d="M250 50 C270 80 290 90 310 65 C330 40 355 40 370 55"/>
+    <path class="center-line" d="M250 10 L250 90 M220 50 L280 50"/>
+    <circle cx="250" cy="50" r="12"/>
+  </svg>
 
+  <p>28 Oktober 2027</p>
+  <p>Kepada Yth.</p>
+  <h2 id="guestName">Tamu Undangan</h2>
+
+  <button onclick="openInvitation()">BUKA UNDANGAN</button>
 </section>
 
+<!-- OPENING -->
+<section class="section-light reveal" id="opening">
 
-<!-- =========================
-     MEMPELAI
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-dark">
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C220 5 180 5 155 40 C130 75 100 70 80 50 C60 30 40 35 25 50"/>
+    <path d="M250 50 C280 5 320 5 345 40 C370 75 400 70 420 50 C440 30 460 35 475 50"/>
+    <path d="M250 50 Q210 95 170 55 Q130 15 100 50"/>
+    <path d="M250 50 Q290 95 330 55 Q370 15 400 50"/>
+    <circle cx="250" cy="50" r="13"/>
+  </svg>
 
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
+  <div class="opening-content">
+    <h2>Om Swastyastu</h2>
+
+    <div class="balinese-script">
+      ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ
+    </div>
+
+    <p>
+      Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
+      kami bermaksud menyelenggarakan upacara Pawiwahan
+      dan mengundang Bapak/Ibu/Saudara/i untuk hadir
+      serta memberikan doa restu.
+    </p>
+
+    <div class="ornament">✦ ❖ ✦</div>
   </div>
+</section>
 
-  <h2 class="section-title">Mempelai</h2>
+<!-- COUPLE -->
+<section class="section-dark reveal">
 
-  <div class="ornament-divider">❖</div>
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <h2>Mempelai</h2>
+
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C200 0 150 10 125 45 C100 80 65 80 25 50"/>
+    <path d="M250 50 C300 0 350 10 375 45 C400 80 435 80 475 50"/>
+    <path d="M250 50 Q220 90 190 55 Q160 20 140 50"/>
+    <path d="M250 50 Q280 90 310 55 Q340 20 360 50"/>
+    <circle cx="250" cy="50" r="12"/>
+  </svg>
 
   <div class="couple">
 
     <div class="person">
-
-      <div class="photo-frame">
-        <img src="assets/foto3" alt="Mempelai pria">
-      </div>
-
+      <img src="assets/foto3" alt="Mempelai pria">
       <h2>I Gede Pageh Widiastra, S.Kom</h2>
-
       <p>Putra dari</p>
-
-      <p>
-        Bapak I Made Windia, S.Pd
-        & Ibu Ni Luh Putu Sudani Ekawati
-      </p>
-
+      <p>Bapak I Made Windia, S.Pd & Ibu Ni Luh Putu Sudani Ekawati</p>
     </div>
-
 
     <div class="person">
-
-      <div class="photo-frame">
-        <img src="assets/foto2" alt="Mempelai wanita">
-      </div>
-
+      <img src="assets/foto2" alt="Mempelai wanita">
       <h2>Sang Ayu Puti Ichita Dewi, S.Pd</h2>
-
       <p>Putri dari</p>
-
-      <p>
-        Bapak Ngakan Budiawan
-        & Ibu Desak Witari
-      </p>
-
+      <p>Bapak Ngakan Budiawan & Ibu Desak Witari</p>
     </div>
 
   </div>
-
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
-
 </section>
 
+<!-- COUNTDOWN -->
+<section class="section-light reveal">
 
-<!-- =========================
-     COUNTDOWN
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-light">
+  <h2>Menuju Hari Bahagia</h2>
 
-  <h2 class="section-title">Menuju Hari Bahagia</h2>
-
-  <div class="ornament-divider">❖</div>
-
-  <p>
-    Dengan penuh kebahagiaan, kami menantikan
-    kehadiran dan doa restu Anda.
-  </p>
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C210 5 170 10 140 50 C110 90 70 80 25 50"/>
+    <path d="M250 50 C290 5 330 10 360 50 C390 90 430 80 475 50"/>
+    <circle cx="250" cy="50" r="15"/>
+  </svg>
 
   <div class="countdown">
-
-    <div class="time">
-      <strong id="days">0</strong>
-      Hari
-    </div>
-
-    <div class="time">
-      <strong id="hours">0</strong>
-      Jam
-    </div>
-
-    <div class="time">
-      <strong id="minutes">0</strong>
-      Menit
-    </div>
-
-    <div class="time">
-      <strong id="seconds">0</strong>
-      Detik
-    </div>
-
+    <div class="time"><strong id="days">0</strong>Hari</div>
+    <div class="time"><strong id="hours">0</strong>Jam</div>
+    <div class="time"><strong id="minutes">0</strong>Menit</div>
+    <div class="time"><strong id="seconds">0</strong>Detik</div>
   </div>
-
 </section>
 
+<!-- EVENT -->
+<section class="section-dark reveal">
 
-<!-- =========================
-     EVENT
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-dark">
+  <h2>Upacara Pawiwahan</h2>
 
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
-
-  <h2 class="section-title">Upacara Pawiwahan</h2>
-
-  <div class="ornament-divider">❖</div>
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C210 5 170 10 140 50 C110 90 70 80 25 50"/>
+    <path d="M250 50 C290 5 330 10 360 50 C390 90 430 80 475 50"/>
+    <path d="M250 50 Q200 10 170 50 Q200 90 250 50"/>
+    <path d="M250 50 Q300 10 330 50 Q300 90 250 50"/>
+    <circle cx="250" cy="50" r="10"/>
+  </svg>
 
   <div class="event">
-
     <h2>28 Oktober 2027</h2>
 
     <p>Waktu: 10.00 WITA</p>
-
     <p>Tempat: Rumah Pageh Widiastra</p>
-
-    <p>
-      Alamat: Br. Dinas Umasari Kangin,
-      Peringsari, Selat, Karangasem, Bali
-    </p>
+    <p>Alamat: Br. Dinas Umasari Kangin, Peringsari, Selat, Karangasem, Bali</p>
 
     <a class="btn"
        href="https://maps.app.goo.gl/ftFSGkYhMKto3tFx6"
-       target="_blank"
-       rel="noopener">
+       target="_blank" rel="noopener">
        LIHAT LOKASI
     </a>
-
   </div>
-
 </section>
 
+<!-- GALLERY -->
+<section class="section-light reveal">
 
-<!-- =========================
-     GALLERY
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-light">
+  <h2>Our Gallery</h2>
 
-  <h2 class="section-title">Our Gallery</h2>
-
-  <div class="ornament-divider">❖</div>
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C200 0 160 15 130 50 C100 85 60 75 25 50"/>
+    <path d="M250 50 C300 0 340 15 370 50 C400 85 440 75 475 50"/>
+    <path d="M250 50 Q220 15 190 50 Q220 85 250 50"/>
+    <path d="M250 50 Q280 15 310 50 Q280 85 250 50"/>
+    <circle cx="250" cy="50" r="12"/>
+  </svg>
 
   <div class="gallery">
-
-    <div class="gallery-item">
-      <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
-    </div>
-
-    <div class="gallery-item">
-      <img src="assets/gallery2.jpg" alt="Foto prewedding 2">
-    </div>
-
-    <div class="gallery-item">
-      <img src="assets/gallery3.jpg" alt="Foto prewedding 3">
-    </div>
-
-    <div class="gallery-item">
-      <img src="assets/gallery4.jpg" alt="Foto prewedding 4">
-    </div>
-
+    <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
+    <img src="assets/gallery2.jpg" alt="Foto prewedding 2">
+    <img src="assets/gallery3.jpg" alt="Foto prewedding 3">
+    <img src="assets/gallery4.jpg" alt="Foto prewedding 4">
   </div>
-
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
-
 </section>
 
+<!-- RSVP -->
+<section class="section-dark reveal">
 
-<!-- =========================
-     RSVP
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-dark">
-
-  <h2 class="section-title">Konfirmasi Kehadiran</h2>
-
-  <div class="ornament-divider">❖</div>
+  <h2>Konfirmasi Kehadiran</h2>
 
   <p>
-    Merupakan suatu kehormatan dan kebahagiaan
-    bagi kami apabila Anda berkenan hadir.
+    Merupakan suatu kehormatan bagi kami
+    apabila Bapak/Ibu/Saudara/i berkenan hadir.
   </p>
 
   <a class="btn"
      href="https://forms.gle/GANTI_LINK_FORM"
-     target="_blank"
-     rel="noopener">
+     target="_blank" rel="noopener">
      ISI RSVP
   </a>
-
 </section>
 
+<!-- WEDDING GIFT -->
+<section class="section-light reveal">
 
-<!-- =========================
-     WEDDING GIFT
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<section class="section-light">
+  <h2>Wedding Gift</h2>
 
-  <h2 class="section-title">Wedding Gift</h2>
-
-  <div class="ornament-divider">❖</div>
-
-  <p>
-    Doa restu Anda merupakan hadiah terindah bagi kami.
-  </p>
-
-  <p>Apabila berkenan memberikan tanda kasih:</p>
+  <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
 
   <div class="gift-card">
-
     <p>Bank: [Nama Bank]</p>
-
     <p>No. Rekening: [Nomor Rekening]</p>
-
     <p>Atas Nama: [Nama Pemilik]</p>
-
   </div>
-
 </section>
 
+<!-- FOOTER -->
+<footer class="reveal">
 
-<!-- =========================
-     FOOTER
-========================= -->
+  <div class="ornament">❖ ✦ ❖</div>
 
-<footer>
-
-  <div class="balinese-ornament">
-    <svg viewBox="0 0 330 75" aria-hidden="true">
-      <path class="carving" d="M165 68 C140 48 125 30 90 34 C55 38 48 10 15 15 C40 2 65 4 85 20 C110 40 130 12 165 5 C200 12 220 40 245 20 C265 4 290 2 315 15 C282 10 275 38 240 34 C205 30 190 48 165 68Z"/>
-      <path class="carving" d="M165 5 C150 22 150 42 165 68 C180 42 180 22 165 5Z"/>
-    </svg>
-  </div>
+  <svg class="bali-ornament" viewBox="0 0 500 100" aria-hidden="true">
+    <path d="M250 50 C200 0 160 15 130 50 C100 85 60 75 25 50"/>
+    <path d="M250 50 C300 0 340 15 370 50 C400 85 440 75 475 50"/>
+    <path d="M250 50 Q220 15 190 50 Q220 85 250 50"/>
+    <path d="M250 50 Q280 15 310 50 Q280 85 250 50"/>
+    <circle cx="250" cy="50" r="12"/>
+  </svg>
 
   <h2>Pageh Widiastra & Ichita Dewi</h2>
 
   <p>Terima kasih atas doa dan restu Anda.</p>
 
-  <div class="ornament-divider">❖</div>
-
-  <p class="balinese-script">
-    ᬒᬁ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬒᬁ
-  </p>
+  <div class="balinese-script">
+    ᬒᬁ ᬰᬵᬦ᭄ᬢᬶ ᬰᬵᬦ᭄ᬢᬶ ᬰᬵᬦ᭄ᬢᬶ ᬒᬁ
+  </div>
 
   <p>Om Shanti Shanti Shanti Om</p>
-
 </footer>
 
-
-<!-- =========================
-     BACKGROUND MUSIC
-========================= -->
-
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" loop preload="auto">
   <source src="./assets/musik1.mp3" type="audio/mpeg">
-  Browser Anda tidak mendukung pemutar audio.
 </audio>
 
-<button
-  id="musicButton"
-  type="button"
-  onclick="toggleMusic()"
-  aria-label="Putar musik">
+<button id="musicButton"
+        type="button"
+        onclick="toggleMusic()"
+        aria-label="Putar musik">
   ♫
 </button>
-
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
 
 <script>
 
@@ -949,15 +716,12 @@ footer p {
 const weddingDate = new Date("2027-10-28T10:00:00+08:00");
 
 function updateCountdown() {
-
   const diff = weddingDate.getTime() - Date.now();
 
   if (diff <= 0) {
-
     ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "0";
     });
-
     return;
   }
 
@@ -972,105 +736,114 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     Math.floor((diff % 60000) / 1000);
-
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
 
-/* BUKA UNDANGAN */
+/* OPEN INVITATION */
 
 function openInvitation() {
-
   document.getElementById("opening").scrollIntoView({
     behavior: "smooth"
   });
-
 }
 
 
-/* NAMA TAMU UNDANGAN */
+/* GUEST NAME */
 
 const params = new URLSearchParams(window.location.search);
-
 const guest = params.get("to");
 
 if (guest) {
-
   document.getElementById("guestName").textContent = guest.replace(/\+/g, " ");
-
 }
 
 
-/* BACKGROUND MUSIC */
+/* MUSIC PLAYER */
 
 const music = document.getElementById("bgMusic");
-
 const musicButton = document.getElementById("musicButton");
 
-async function toggleMusic() {
+let musicStarted = false;
 
-  try {
-
-    if (music.paused) {
-
-      await music.play();
-
-      musicButton.textContent = "Ⅱ";
-
-      musicButton.classList.add("playing");
-
-      musicButton.setAttribute("aria-label", "Jeda musik");
-
-    } else {
-
-      music.pause();
-
-      musicButton.textContent = "♫";
-
-      musicButton.classList.remove("playing");
-
-      musicButton.setAttribute("aria-label", "Putar musik");
-
-    }
-
-  } catch (error) {
-
-    console.error("Musik gagal diputar:", error);
-
-    alert("Musik belum dapat diputar. Periksa file musik1.mp3 di folder assets.");
-
+function updateMusicButton() {
+  if (music.paused) {
+    musicButton.textContent = "♫";
+    musicButton.classList.remove("playing");
+    musicButton.setAttribute("aria-label", "Putar musik");
+  } else {
+    musicButton.textContent = "Ⅱ";
+    musicButton.classList.add("playing");
+    musicButton.setAttribute("aria-label", "Jeda musik");
   }
-
 }
 
+async function playMusic() {
+  try {
+    await music.play();
+    musicStarted = true;
+    updateMusicButton();
+  } catch (error) {
+    console.log("Autoplay diblokir browser:", error);
+    updateMusicButton();
+  }
+}
 
-/* RESET TOMBOL SAAT AUDIO BERHENTI */
+async function toggleMusic() {
+  if (music.paused) {
+    await playMusic();
+  } else {
+    music.pause();
+    updateMusicButton();
+  }
+}
 
-music.addEventListener("ended", function() {
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+music.addEventListener("ended", updateMusicButton);
 
-  musicButton.textContent = "♫";
+/*
+Browser biasanya memblokir autoplay dengan suara.
+Coba putar ketika halaman dibuka.
+Jika ditolak, coba kembali saat pengunjung berinteraksi.
+*/
 
-  musicButton.classList.remove("playing");
-
+window.addEventListener("load", function() {
+  playMusic();
 });
 
-music.addEventListener("pause", function() {
+function startMusicAfterInteraction() {
+  if (!musicStarted && music.paused) {
+    playMusic();
+  }
 
-  musicButton.textContent = "♫";
+  document.removeEventListener("click", startMusicAfterInteraction);
+  document.removeEventListener("touchstart", startMusicAfterInteraction);
+  document.removeEventListener("keydown", startMusicAfterInteraction);
+}
 
-  musicButton.classList.remove("playing");
+document.addEventListener("click", startMusicAfterInteraction);
+document.addEventListener("touchstart", startMusicAfterInteraction, {passive: true});
+document.addEventListener("keydown", startMusicAfterInteraction);
 
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
 });
 
-music.addEventListener("play", function() {
-
-  musicButton.textContent = "Ⅱ";
-
-  musicButton.classList.add("playing");
-
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
 });
 
 </script>
