@@ -4,20 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#35151c">
-<meta name="description" content="Undangan Pawiwahan Pageh dan Ichita">
+<meta name="theme-color" content="#283D32">
+<meta name="description" content="Undangan Pawiwahan Pageh Widiastra dan Ichita Dewi">
 <title>Upacara Pawiwahan | Pageh Widiastra & Ichita Dewi</title>
 
 <style>
 :root {
-  --maroon: #344E41;
-  --gold: #C6A15B;
-  --ivory: #F6F3E9;
-  --brown: #665C49;
-
-  --sage: #A3B18A;
   --forest: #283D32;
+  --deep: #192B23;
+  --sage: #A3B18A;
   --light-sage: #DDE5D2;
+  --ivory: #F6F3E9;
+  --gold: #C6A15B;
+  --gold-light: #E8D49B;
+  --brown: #665C49;
+  --white: #FFFFFF;
 }
 
 * {
@@ -26,41 +27,180 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: Georgia, serif;
+  font-family: Georgia, 'Times New Roman', serif;
   background: var(--ivory);
   color: var(--brown);
   text-align: center;
+  overflow-x: hidden;
 }
 
 section {
-  padding: 75px 20px;
+  position: relative;
+  padding: 85px 20px;
+  overflow: hidden;
 }
 
-h1, h2 {
+h1, h2, h3 {
+  font-weight: normal;
+}
+
+h2 {
   color: var(--gold);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  font-size: clamp(25px, 5vw, 36px);
 }
 
 p {
-  line-height: 1.8;
+  line-height: 1.9;
   margin: 12px 0;
 }
 
 button, .btn {
   display: inline-block;
-  background: var(--sage);
-  color: var(--forest);
-  padding: 13px 25px;
-  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--deep);
+  padding: 14px 28px;
+  border: 1px solid var(--gold-light);
   border-radius: 30px;
   text-decoration: none;
   font-weight: bold;
+  font-family: inherit;
+  letter-spacing: 1px;
   cursor: pointer;
-  margin-top: 18px;
+  margin-top: 20px;
+  transition: 0.35s ease;
 }
+
+button:hover, .btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #c6a15b55;
+}
+
+/* UKIRAN BALI */
+
+.balinese-border {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.balinese-border.top {
+  top: 0;
+}
+
+.balinese-border.bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.balinese-border svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.carving-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  animation: drawCarving 5s ease-in-out infinite alternate;
+}
+
+.carving-fill {
+  fill: var(--gold);
+  opacity: 0.12;
+}
+
+@keyframes drawCarving {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  color: var(--gold);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.corner.left {
+  top: 10px;
+  left: 10px;
+}
+
+.corner.right {
+  top: 10px;
+  right: 10px;
+  transform: scaleX(-1);
+}
+
+.corner svg {
+  width: 100%;
+  height: 100%;
+}
+
+.corner path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: ornamentGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes ornamentGlow {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* FLOATING FLOWERS */
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  animation: falling 12s linear infinite;
+}
+
+.petal:nth-child(1) { left: 10%; animation-delay: 0s; }
+.petal:nth-child(2) { left: 30%; animation-delay: 4s; }
+.petal:nth-child(3) { left: 55%; animation-delay: 2s; }
+.petal:nth-child(4) { left: 80%; animation-delay: 6s; }
+.petal:nth-child(5) { left: 95%; animation-delay: 8s; }
+
+@keyframes falling {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* HERO */
 
 .hero {
   min-height: 100vh;
@@ -68,272 +208,616 @@ button, .btn {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
+  position: relative;
   background:
     linear-gradient(
-      rgba(40,61,50,0.78),
-      rgba(40,61,50,0.85)
+      rgba(25,43,35,0.80),
+      rgba(25,43,35,0.88)
     ),
-    url("assets/cover1.jpg") center/cover;
-
+    url("assets/cover1.jpg") center/cover no-repeat;
   color: white;
-  padding: 30px 20px;
+  padding: 100px 20px;
 }
 
-.hero h1 {
-  font-size: clamp(38px, 9vw, 65px);
-  margin: 20px 0;
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid #C6A15B99;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px solid #C6A15B44;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  max-width: 900px;
+  animation: fadeUp 1.8s ease both;
 }
 
 .hero .small {
-  letter-spacing: 5px;
-  color: var(--gold);
+  letter-spacing: 6px;
+  color: var(--gold-light);
+  font-size: 14px;
 }
 
-.hero p { color: white; }
-
-.section-dark {
-  background: var(--forest);
-  color: var(--ivory);
+.hero .subtitle {
+  color: var(--light-sage);
+  letter-spacing: 3px;
+  font-size: 15px;
 }
 
-.section-dark h2 {
-  color: var(--gold);
+.hero h1 {
+  font-size: clamp(38px, 8vw, 75px);
+  line-height: 1.2;
+  color: var(--gold-light);
+  margin: 25px 0;
+  text-shadow: 0 3px 20px #00000066;
 }
+
+.hero p {
+  color: white;
+}
+
+.hero .date {
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  font-size: 20px;
+  margin: 25px 0;
+}
+
+.hero .guest {
+  margin-top: 25px;
+  color: var(--light-sage);
+}
+
+.hero h2 {
+  color: white;
+  font-size: 24px;
+  margin-top: 5px;
+}
+
+.hero button {
+  position: relative;
+  z-index: 5;
+}
+
+/* SECTION */
 
 .section-light {
-  background: var(--ivory);
+  background:
+    radial-gradient(circle at top, #DDE5D255, transparent 60%),
+    var(--ivory);
   color: var(--brown);
 }
 
-.ornament {
-  color: var(--gold);
-  font-size: 28px;
-  margin-bottom: 15px;
+.section-dark {
+  background:
+    radial-gradient(ellipse at center, #3F5A48 0%, var(--forest) 70%);
+  color: var(--ivory);
 }
+
+.ornament {
+  font-size: 30px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  letter-spacing: 8px;
+  animation: ornamentFloat 4s ease-in-out infinite;
+}
+
+@keyframes ornamentFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.subtitle-text {
+  max-width: 750px;
+  margin: auto;
+}
+
+/* ANIMASI SCROLL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* COUPLE */
 
 .couple {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 35px;
-  max-width: 900px;
-  margin: auto;
+  gap: 45px;
+  max-width: 950px;
+  margin: 35px auto 0;
 }
 
 .person {
-  width: min(100%, 320px);
+  width: min(100%, 350px);
+  padding: 15px;
 }
 
 .person img {
   width: 100%;
-  height: 350px;
+  height: 390px;
   object-fit: cover;
-  border-radius: 160px 160px 15px 15px;
-  border: 4px solid var(--gold);
+  border-radius: 180px 180px 20px 20px;
+  border: 5px double var(--gold);
+  padding: 6px;
+  background: var(--ivory);
   margin-bottom: 20px;
+  transition: transform 0.6s ease;
 }
+
+.person img:hover {
+  transform: scale(1.035);
+}
+
+.person h2 {
+  font-size: 24px;
+}
+
+.person p {
+  font-size: 15px;
+}
+
+/* COUNTDOWN */
 
 .countdown {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 15px;
+  margin-top: 30px;
 }
 
 .time {
-  background: var(--sage);
+  min-width: 85px;
+  padding: 20px 12px;
+  background: linear-gradient(145deg, var(--sage), var(--light-sage));
   color: var(--forest);
-  padding: 18px;
-  min-width: 75px;
-  border-radius: 12px;
   border: 1px solid var(--gold);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px #283d3215;
 }
+
 .time strong {
   display: block;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+/* EVENT */
+
+.event {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 40px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: #ffffff09;
+  position: relative;
+  box-shadow: 0 10px 30px #00000012;
+}
+
+.event::before,
+.event::after {
+  content: "❖";
+  color: var(--gold);
+  position: absolute;
   font-size: 25px;
 }
 
-.event {
-  max-width: 650px;
-  margin: auto;
-  border: 1px solid var(--gold);
-  padding: 30px;
-  border-radius: 15px;
+.event::before {
+  top: 12px;
+  left: 15px;
 }
+
+.event::after {
+  bottom: 12px;
+  right: 15px;
+}
+
+/* GALLERY */
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 850px;
-  margin: auto;
+  gap: 15px;
+  max-width: 900px;
+  margin: 35px auto;
 }
 
 .gallery img {
   width: 100%;
-  height: 230px;
+  height: 280px;
   object-fit: cover;
+  border: 3px solid var(--gold);
+  padding: 4px;
   border-radius: 12px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
-form {
-  max-width: 450px;
+.gallery img:hover {
+  transform: scale(1.035);
+  box-shadow: 0 10px 30px #283d3244;
+}
+
+/* RSVP */
+
+.rsvp-text {
+  max-width: 600px;
   margin: auto;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
+/* WEDDING GIFT */
+
+.gift-card {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 30px;
   border: 1px solid var(--gold);
-  border-radius: 8px;
-  font: inherit;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 10px 30px #283d3210;
 }
 
-footer {
-  background: var(--forest);
-  color: var(--gold);
-  padding: 40px 20px;
+.gift-card h3 {
+  color: var(--forest);
+  margin-bottom: 15px;
+  font-size: 23px;
 }
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  background: var(--deep);
+  color: var(--ivory);
+  padding: 100px 20px 55px;
+  overflow: hidden;
+}
+
+footer h2 {
+  color: var(--gold-light);
+}
+
+footer p {
+  color: var(--light-sage);
+}
+
+/* MUSIC BUTTON */
 
 #musicButton {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 10;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
   padding: 0;
   margin: 0;
+  font-size: 23px;
+  border: 2px solid var(--gold-light);
+  box-shadow: 0 5px 20px #00000044;
 }
 
-@media(max-width:600px) {
-  .gallery img { height: 170px; }
-  section { padding: 55px 16px; }
+#musicButton.playing {
+  animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 #C6A15B66; }
+  50% { box-shadow: 0 0 0 12px #C6A15B00; }
+}
+
+/* FOOTER ORNAMENT */
+
+.footer-ornament {
+  font-size: 35px;
+  color: var(--gold);
+  letter-spacing: 12px;
+  margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  section {
+    padding: 65px 17px;
+  }
+
+  .hero {
+    padding: 90px 22px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero .date {
+    font-size: 16px;
+  }
+
+  .corner {
+    width: 75px;
+    height: 75px;
+  }
+
+  .gallery {
+    gap: 9px;
+  }
+
+  .gallery img {
+    height: 175px;
+  }
+
+  .person img {
+    height: 330px;
+  }
+
+  .time {
+    min-width: 70px;
+    padding: 15px 8px;
+  }
+
+  .time strong {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- COVER -->
+<!-- FLOATING PETALS -->
+<div class="petal">✿</div>
+<div class="petal">❀</div>
+<div class="petal">✿</div>
+<div class="petal">❀</div>
+<div class="petal">✿</div>
+
+<!-- HERO COVER -->
 <section class="hero" id="home">
-  <p class="small">OM SWASTYASTU</p>
-  <p>Upacara Pawiwahan</p>
-  <h1>Pageh Widiastra & Ichita Dewi</h1>
-  <p>28 Oktober 2027</p>
-  <p>Kepada Yth.</p>
-  <h2 id="guestName">Tamu Undangan</h2>
-  <button onclick="openInvitation()">BUKA UNDANGAN</button>
+
+  <div class="corner left">
+    <svg viewBox="0 0 120 120">
+      <path d="M5 110 Q5 5 110 5 M5 75 Q20 20 75 5 M5 45 Q25 25 45 5 M20 110 Q20 60 60 20 Q85 5 110 5 M30 110 Q30 70 70 30 Q90 15 110 15 M5 95 Q35 95 35 65 Q35 35 65 35 Q90 35 90 5"/>
+      <path d="M10 85 Q30 65 45 85 Q60 105 75 85 Q90 65 105 85"/>
+    </svg>
+  </div>
+
+  <div class="corner right">
+    <svg viewBox="0 0 120 120">
+      <path d="M5 110 Q5 5 110 5 M5 75 Q20 20 75 5 M5 45 Q25 25 45 5 M20 110 Q20 60 60 20 Q85 5 110 5 M30 110 Q30 70 70 30 Q90 15 110 15 M5 95 Q35 95 35 65 Q35 35 65 35 Q90 35 90 5"/>
+      <path d="M10 85 Q30 65 45 85 Q60 105 75 85 Q90 65 105 85"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="ornament">❖ ✦ ❖</div>
+
+    <p class="small">OM SWASTYASTU</p>
+    <p class="subtitle">UNDANGAN UPACARA PAWIWAHAN</p>
+
+    <h1>Pageh Widiastra<br>&<br>Ichita Dewi</h1>
+
+    <div class="ornament">✧ ❖ ✧</div>
+
+    <p class="date">28 OKTOBER 2027</p>
+
+    <p>Kepada Yth.</p>
+    <p class="guest">Bapak/Ibu/Saudara/i</p>
+    <h2 id="guestName">Tamu Undangan</h2>
+
+    <button onclick="openInvitation()">BUKA UNDANGAN</button>
+  </div>
 </section>
 
 <!-- OPENING -->
-<section class="section-light" id="opening">
-  <div class="ornament">❖ ✦ ❖</div>
-  <h2>Om Swastyastu</h2>
-  <p>
-    Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
-    kami bermaksud menyelenggarakan upacara Pawiwahan
-    dan mengundang Bapak/Ibu/Saudara/i untuk hadir
-    serta memberikan doa restu.
-  </p>
+<section class="section-light">
+  <div class="balinese-border top">
+    <svg viewBox="0 0 1000 65" preserveAspectRatio="none">
+      <path class="carving-line" d="M0 35 Q25 0 50 35 T100 35 T150 35 T200 35 T250 35 T300 35 T350 35 T400 35 T450 35 T500 35 T550 35 T600 35 T650 35 T700 35 T750 35 T800 35 T850 35 T900 35 T950 35 T1000 35"/>
+      <path class="carving-line" d="M0 48 Q25 13 50 48 T100 48 T150 48 T200 48 T250 48 T300 48 T350 48 T400 48 T450 48 T500 48 T550 48 T600 48 T650 48 T700 48 T750 48 T800 48 T850 48 T900 48 T950 48 T1000 48"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <div class="ornament">❖ ✦ ❖</div>
+    <h2>Om Swastyastu</h2>
+
+    <p class="subtitle-text">
+      Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
+      kami bermaksud menyelenggarakan upacara Pawiwahan
+      dan mengundang Bapak/Ibu/Saudara/i untuk hadir
+      serta memberikan doa restu.
+    </p>
+
+    <div class="ornament" style="margin-top:30px;">✧ ❖ ✧</div>
+  </div>
 </section>
 
 <!-- COUPLE -->
 <section class="section-dark">
-  <div class="ornament">✦ ❖ ✦</div>
-  <h2>Mempelai</h2>
+  <div class="balinese-border top">
+    <svg viewBox="0 0 1000 65" preserveAspectRatio="none">
+      <path class="carving-line" d="M0 35 Q25 0 50 35 T100 35 T150 35 T200 35 T250 35 T300 35 T350 35 T400 35 T450 35 T500 35 T550 35 T600 35 T650 35 T700 35 T750 35 T800 35 T850 35 T900 35 T950 35 T1000 35"/>
+    </svg>
+  </div>
 
-  <div class="couple">
-    <div class="person">
-      <img src="assets/foto3" alt="Mempelai pria">
-      <h2>I Gede Pageh Widiastra, S.Kom</h2>
-      <p>Putra dari</p>
-      <p>Bapak I Made Windia, S.Pd & Ibu Ni Luh Putu Sudani Ekawati</p>
-    </div>
+  <div class="reveal">
+    <div class="ornament">✦ ❖ ✦</div>
+    <h2>Mempelai</h2>
+    <p>Dengan penuh rasa syukur dan kebahagiaan</p>
 
-    <div class="person">
-      <img src="assets/foto2" alt="Mempelai wanita">
-      <h2>Sang Ayu Puti Ichita Dewi, S.Pd</h2>
-      <p>Putri dari</p>
-      <p>Bapak Ngakan Budiawan & Ibu Desak Witari</p>
+    <div class="couple">
+
+      <div class="person">
+        <img src="assets/foto3.jpg" alt="Mempelai pria">
+        <h2>I Gede Pageh Widiastra, S.Kom</h2>
+        <p>Putra dari</p>
+        <p>Bapak I Made Windia, S.Pd<br>
+        & Ibu Ni Luh Putu Sudani Ekawati</p>
+      </div>
+
+      <div class="person">
+        <img src="assets/foto2.jpg" alt="Mempelai wanita">
+        <h2>Sang Ayu Puti Ichita Dewi, S.Pd</h2>
+        <p>Putri dari</p>
+        <p>Bapak Ngakan Budiawan<br>
+        & Ibu Desak Witari</p>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- COUNTDOWN -->
 <section class="section-light">
-  <h2>Menuju Hari Bahagia</h2>
-  <div class="countdown">
-    <div class="time"><strong id="days">0</strong>Hari</div>
-    <div class="time"><strong id="hours">0</strong>Jam</div>
-    <div class="time"><strong id="minutes">0</strong>Menit</div>
-    <div class="time"><strong id="seconds">0</strong>Detik</div>
+  <div class="reveal">
+    <div class="ornament">❖ ✦ ❖</div>
+    <h2>Menuju Hari Bahagia</h2>
+    <p>Menghitung hari menuju momen istimewa kami.</p>
+
+    <div class="countdown">
+      <div class="time">
+        <strong id="days">0</strong>Hari
+      </div>
+
+      <div class="time">
+        <strong id="hours">0</strong>Jam
+      </div>
+
+      <div class="time">
+        <strong id="minutes">0</strong>Menit
+      </div>
+
+      <div class="time">
+        <strong id="seconds">0</strong>Detik
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- EVENT -->
 <section class="section-dark">
-  <div class="ornament">❖ ✦ ❖</div>
-  <h2>Upacara Pawiwahan</h2>
+  <div class="reveal">
+    <div class="ornament">❖ ✦ ❖</div>
+    <h2>Upacara Pawiwahan</h2>
 
-  <div class="event">
-    <h2>28 Oktober 2027</h2>
-    <p>Waktu: 10.00 WITA</p>
-    <p>Tempat: Rumah Pageh Widiastra</p>
-    <p>Alamat: Br. Dinas Umasari Kangin, Peringsari, Selat, Karangasem, Bali</p>
+    <div class="event">
+      <h2>28 Oktober 2027</h2>
+      <p>Waktu: 10.00 WITA</p>
+      <p>Tempat: Rumah Pageh Widiastra</p>
+      <p>
+        Alamat: Br. Dinas Umasari Kangin,
+        Peringsari, Selat, Karangasem, Bali
+      </p>
 
-    <a class="btn"
-       href="https://maps.app.goo.gl/ftFSGkYhMKto3tFx6"
-       target="_blank" rel="noopener">
-       LIHAT LOKASI
-    </a>
+      <a class="btn"
+         href="https://maps.app.goo.gl/ftFSGkYhMKto3tFx6"
+         target="_blank"
+         rel="noopener">
+         LIHAT LOKASI
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- GALLERY -->
 <section class="section-light">
-  <h2>Our Gallery</h2>
+  <div class="reveal">
+    <div class="ornament">✧ ❖ ✧</div>
+    <h2>Our Gallery</h2>
+    <p>Every picture tells our story.</p>
 
-  <div class="gallery">
-    <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
-    <img src="assets/gallery2.jpg" alt="Foto prewedding 2">
-    <img src="assets/gallery3.jpg" alt="Foto prewedding 3">
-    <img src="assets/gallery4.jpg" alt="Foto prewedding 4">
+    <div class="gallery">
+      <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
+      <img src="assets/gallery2.jpg" alt="Foto prewedding 2">
+      <img src="assets/gallery3.jpg" alt="Foto prewedding 3">
+      <img src="assets/gallery4.jpg" alt="Foto prewedding 4">
+    </div>
   </div>
 </section>
 
 <!-- RSVP -->
 <section class="section-dark">
-  <h2>Konfirmasi Kehadiran</h2>
-  <p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+  <div class="reveal">
+    <div class="ornament">❖ ✦ ❖</div>
+    <h2>Konfirmasi Kehadiran</h2>
 
-  <a class="btn"
-     href="https://forms.gle/GANTI_LINK_FORM"
-     target="_blank" rel="noopener">
-     ISI RSVP
-  </a>
+    <p class="rsvp-text">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami
+      apabila Bapak/Ibu/Saudara/i berkenan hadir
+      untuk memberikan doa restu.
+    </p>
+
+    <a class="btn"
+       href="https://forms.gle/GANTI_LINK_FORM"
+       target="_blank"
+       rel="noopener">
+       ISI RSVP
+    </a>
+  </div>
 </section>
 
 <!-- WEDDING GIFT -->
 <section class="section-light">
-  <h2>Wedding Gift</h2>
-  <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
-  <p>Apabila berkenan memberikan tanda kasih:</p>
-  <p>Bank: [Nama Bank]</p>
-  <p>No. Rekening: [Nomor Rekening]</p>
-  <p>Atas Nama: [Nama Pemilik]</p>
+  <div class="reveal">
+    <div class="ornament">✧ ❖ ✧</div>
+    <h2>Wedding Gift</h2>
+
+    <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
+    <p>Apabila berkenan memberikan tanda kasih:</p>
+
+    <div class="gift-card">
+      <h3>Wedding Gift</h3>
+      <p>Bank: [Nama Bank]</p>
+      <p>No. Rekening: [Nomor Rekening]</p>
+      <p>Atas Nama: [Nama Pemilik]</p>
+    </div>
+  </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <div class="ornament">❖ ✦ ❖</div>
+  <div class="balinese-border top">
+    <svg viewBox="0 0 1000 65" preserveAspectRatio="none">
+      <path class="carving-line" d="M0 35 Q25 0 50 35 T100 35 T150 35 T200 35 T250 35 T300 35 T350 35 T400 35 T450 35 T500 35 T550 35 T600 35 T650 35 T700 35 T750 35 T800 35 T850 35 T900 35 T950 35 T1000 35"/>
+    </svg>
+  </div>
+
+  <div class="footer-ornament">❖ ✦ ❖</div>
   <h2>Pageh Widiastra & Ichita Dewi</h2>
   <p>Terima kasih atas doa dan restu Anda.</p>
   <p>Om Shanti Shanti Shanti Om</p>
+  <div class="footer-ornament" style="margin-top:25px;">✧ ❖ ✧</div>
 </footer>
-
 
 <!-- MUSIC -->
 <audio id="bgMusic" loop preload="auto">
@@ -348,15 +832,17 @@ footer {
   ♫
 </button>
 
-
 <script>
-const weddingDate = new Date("2027-01-01T10:00:00+08:00");
+
+/* COUNTDOWN PAWIWAHAN */
+
+const weddingDate = new Date("2027-10-28T10:00:00+08:00");
 
 function updateCountdown() {
   const diff = weddingDate.getTime() - Date.now();
 
   if (diff <= 0) {
-    ["days","hours","minutes","seconds"].forEach(id => {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "0";
     });
     return;
@@ -378,20 +864,53 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+
+/* BUKA UNDANGAN */
+
 function openInvitation() {
   document.getElementById("opening").scrollIntoView({
     behavior: "smooth"
   });
 }
 
+
+/* NAMA TAMU UNDANGAN */
+
 const params = new URLSearchParams(window.location.search);
 const guest = params.get("to");
 
 if (guest) {
-  document.getElementById("guestName").textContent =
-    decodeURIComponent(guest.replace(/\+/g, " "));
+  document.getElementById("guestName").textContent = guest;
 }
 
+
+/* ANIMASI SAAT SCROLL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("show");
+  });
+}
+
+
+/* MUSIC PLAYER */
 
 const music = document.getElementById("bgMusic");
 const musicButton = document.getElementById("musicButton");
@@ -400,18 +919,32 @@ async function toggleMusic() {
   try {
     if (music.paused) {
       await music.play();
+
       musicButton.textContent = "Ⅱ";
+      musicButton.classList.add("playing");
       musicButton.setAttribute("aria-label", "Jeda musik");
+
     } else {
       music.pause();
+
       musicButton.textContent = "♫";
+      musicButton.classList.remove("playing");
       musicButton.setAttribute("aria-label", "Putar musik");
     }
+
   } catch (error) {
-    console.error("Kesalahan pemutar musik:", error);
-    alert("Musik gagal diputar. Periksa file musik dan formatnya.");
+    console.error("Musik gagal diputar:", error);
+
+    alert(
+      "Musik tidak dapat diputar. Pastikan file musik1.mp3 tersedia di folder assets."
+    );
   }
 }
+
+music.addEventListener("ended", () => {
+  musicButton.textContent = "♫";
+  musicButton.classList.remove("playing");
+});
 
 </script>
 
