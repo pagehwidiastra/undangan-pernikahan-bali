@@ -5,21 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#283D32">
-<meta name="description" content="Undangan Pawiwahan Pageh dan Ichita">
+<meta name="description" content="Undangan Pawiwahan Pageh Widiastra dan Ichita Dewi">
 <title>Upacara Pawiwahan | Pageh Widiastra & Ichita Dewi</title>
 
+<!-- Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+Balinese&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Balinese&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --forest: #283D32;
-  --deep-forest: #1D3027;
+  --deep: #1D3027;
   --sage: #A3B18A;
+  --light-sage: #DDE5D2;
+  --gold: #D4B46A;
   --ivory: #F6F3E9;
-  --gold: #C6A15B;
-  --gold-light: #E3C98C;
   --brown: #665C49;
 }
 
@@ -34,7 +35,7 @@ html {
 }
 
 body {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   background: var(--ivory);
   color: var(--brown);
   text-align: center;
@@ -43,21 +44,18 @@ body {
 
 section {
   position: relative;
-  padding: 90px 22px;
+  padding: 85px 20px;
   overflow: hidden;
-}
-
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
 }
 
 h1, h2 {
   color: var(--gold);
+  font-weight: 600;
   margin-bottom: 20px;
 }
 
 h2 {
-  font-size: clamp(27px, 4vw, 38px);
+  font-size: clamp(28px, 4vw, 40px);
 }
 
 p {
@@ -68,193 +66,28 @@ p {
 
 button, .btn {
   display: inline-block;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  color: var(--deep-forest);
-  padding: 14px 28px;
-  border: 1px solid var(--gold-light);
+  background: var(--sage);
+  color: var(--deep);
+  padding: 13px 27px;
+  border: 1px solid var(--gold);
   border-radius: 30px;
   text-decoration: none;
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
   cursor: pointer;
-  margin-top: 20px;
-  transition: .35s ease;
+  margin-top: 18px;
+  transition: .3s ease;
 }
 
 button:hover, .btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(198,161,91,.3);
+  background: var(--gold);
+  transform: translateY(-3px);
 }
 
-/* =================================
-   UKIRAN BALI - PATRA PUNGGEL
-================================= */
-
-.corner {
-  position: absolute;
-  width: clamp(105px, 13vw, 185px);
-  height: clamp(105px, 13vw, 185px);
-  z-index: 2;
-  pointer-events: none;
-  overflow: visible;
-}
-
-.corner svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.corner path,
-.corner circle,
-.corner ellipse {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 900;
-  stroke-dashoffset: 900;
-  animation: ukiranTerbentuk 7s ease-in-out infinite;
-}
-
-.corner path:nth-child(2n) {
-  animation-delay: .5s;
-}
-
-.corner path:nth-child(3n) {
-  animation-delay: 1s;
-}
-
-.corner path:nth-child(4n) {
-  animation-delay: 1.5s;
-}
-
-@keyframes ukiranTerbentuk {
-  0% {
-    stroke-dashoffset: 900;
-    opacity: .2;
-  }
-
-  45% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  75% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  100% {
-    stroke-dashoffset: -900;
-    opacity: .2;
-  }
-}
-
-/* Posisi empat sudut */
-
-.corner.top-left {
-  top: 0;
-  left: 0;
-}
-
-.corner.top-right {
-  top: 0;
-  right: 0;
-  transform: scaleX(-1);
-}
-
-.corner.bottom-left {
-  bottom: 0;
-  left: 0;
-  transform: scaleY(-1);
-}
-
-.corner.bottom-right {
-  bottom: 0;
-  right: 0;
-  transform: scale(-1);
-}
-
-/* =================================
-   ORNAMEN TENGAH
-================================= */
-
-.bali-ornament {
-  width: min(85%, 430px);
-  height: auto;
-  display: block;
-  margin: 0 auto 25px;
-  overflow: visible;
-}
-
-.bali-ornament path,
-.bali-ornament circle {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: ornamentCenter 7s ease-in-out infinite;
-}
-
-@keyframes ornamentCenter {
-  0% {
-    stroke-dashoffset: 1200;
-    opacity: .3;
-  }
-  50%, 80% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -1200;
-    opacity: .3;
-  }
-}
-
-/* =================================
-   SCROLL ANIMATION
-================================= */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-left,
-.reveal-right {
-  opacity: 0;
-  transition: 1s ease;
-}
-
-.reveal-left {
-  transform: translateX(-40px);
-}
-
-.reveal-right {
-  transform: translateX(40px);
-}
-
-.reveal-left.active,
-.reveal-right.active {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-/* =================================
-   COVER
-================================= */
+/* =========================
+   HERO / COVER
+========================= */
 
 .hero {
   min-height: 100vh;
@@ -263,73 +96,197 @@ button:hover, .btn:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative;
+  padding: 70px 20px 55px;
 
   background:
     linear-gradient(
       rgba(29,48,39,.78),
-      rgba(29,48,39,.86)
+      rgba(29,48,39,.88)
     ),
-    url("assets/cover1.jpg") center/cover no-repeat;
+    url("assets/cover1.jpg") center/cover fixed;
 
   color: white;
-  padding: 55px 20px;
 }
 
-.hero h1 {
-  font-size: clamp(37px, 8vw, 68px);
-  line-height: 1.2;
-  margin: 25px 0;
-  color: var(--gold-light);
+.hero-content {
+  width: 100%;
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
 }
 
 .hero .small {
-  letter-spacing: 5px;
-  color: var(--gold-light);
-  font-size: 17px;
-}
-
-.hero p {
-  color: white;
-}
-
-.hero .cover-date {
-  letter-spacing: 3px;
-  color: var(--gold-light);
-}
-
-.cover-line {
-  width: 135px;
-  height: 1px;
-  background: var(--gold);
-  margin: 25px auto;
-}
-
-/* =================================
-   AKSARA BALI
-================================= */
-
-.balinese-script {
-  display: block;
-  font-family: 'Noto Sans Balinese', serif;
-  font-size: clamp(28px, 5vw, 43px);
+  letter-spacing: 7px;
   color: var(--gold);
-  margin: 15px auto 20px;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.hero .subtitle {
+  color: white;
+  font-size: 23px;
+  margin-top: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: 1.02;
+  margin: 22px 0;
+  color: #E8CE8A;
+  text-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+
+.hero-date {
+  color: #E8CE8A;
+  letter-spacing: 5px;
+  font-size: 20px;
+  margin-top: 22px;
+}
+
+/* Foto utama pada bagian awal */
+.hero-photo-frame {
+  width: min(260px, 65vw);
+  height: 310px;
+  margin: 25px auto 12px;
+  padding: 7px;
+  border: 1px solid var(--gold);
+  border-radius: 150px 150px 18px 18px;
+  background: rgba(212,180,106,.12);
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+
+.hero-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 145px 145px 13px 13px;
+  display: block;
+}
+
+/* =========================
+   ORNAMEN UKIRAN BALI
+========================= */
+
+.bali-corner {
+  position: absolute;
+  width: clamp(85px, 15vw, 190px);
+  height: clamp(85px, 15vw, 190px);
+  z-index: 3;
+  pointer-events: none;
+  opacity: .95;
+}
+
+.bali-corner svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bali-corner path,
+.bali-corner circle,
+.bali-corner ellipse {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+
+  animation:
+    ukirMuncul 5s ease-in-out forwards,
+    ukirBerkilau 7s ease-in-out 5s infinite;
+}
+
+.bali-corner.top-left {
+  top: 5px;
+  left: 5px;
+}
+
+.bali-corner.top-right {
+  top: 5px;
+  right: 5px;
+  transform: scaleX(-1);
+}
+
+.bali-corner.bottom-left {
+  bottom: 5px;
+  left: 5px;
+  transform: scaleY(-1);
+}
+
+.bali-corner.bottom-right {
+  bottom: 5px;
+  right: 5px;
+  transform: scale(-1);
+}
+
+@keyframes ukirMuncul {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ukirBerkilau {
+  0%, 100% {
+    opacity: .75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ornamen tengah */
+.center-ornament {
+  width: min(430px, 75vw);
+  margin: 20px auto;
+}
+
+.center-ornament path,
+.center-ornament circle {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: ukirMuncul 5s ease forwards,
+             ukirBerkilau 7s ease-in-out 5s infinite;
+}
+
+/* =========================
+   TOMBOL DAN TEKS
+========================= */
+
+.guest-label {
+  margin-top: 25px;
+}
+
+#guestName {
+  color: var(--gold);
+  font-size: 27px;
+}
+
+.aksara {
+  font-family: "Noto Serif Balinese", serif;
+  font-size: clamp(25px, 5vw, 39px);
+  color: var(--gold);
+  margin-top: 10px;
   line-height: 1.8;
 }
 
-/* =================================
+/* =========================
    SECTION
-================================= */
+========================= */
 
 .section-dark {
-  background:
-    radial-gradient(circle at center, #344E41 0%, #283D32 65%, #1D3027 100%);
+  background: var(--forest);
   color: var(--ivory);
 }
 
 .section-dark h2 {
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
 .section-light {
@@ -337,68 +294,84 @@ button:hover, .btn:hover {
   color: var(--brown);
 }
 
-.ornament-text {
+.section-light h2 {
+  color: var(--forest);
+}
+
+.ornament {
   color: var(--gold);
-  font-size: 28px;
-  margin-bottom: 20px;
+  font-size: 30px;
+  margin-bottom: 18px;
   letter-spacing: 8px;
 }
 
-/* =================================
-   COUPLE
-================================= */
+.content {
+  max-width: 850px;
+  margin: auto;
+}
+
+/* =========================
+   ANIMASI SCROLL
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   MEMPELAI
+========================= */
 
 .couple {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 45px;
-  max-width: 950px;
+  max-width: 900px;
   margin: 35px auto 0;
 }
 
 .person {
-  width: min(100%, 340px);
-  padding: 18px;
+  width: min(100%, 320px);
 }
 
 .person img {
   width: 100%;
-  height: 390px;
+  height: 350px;
   object-fit: cover;
-  border-radius: 180px 180px 15px 15px;
+  border-radius: 160px 160px 15px 15px;
   border: 3px solid var(--gold);
-  padding: 6px;
-  background: rgba(198,161,91,.12);
-  margin-bottom: 22px;
-  transition: .5s ease;
-}
-
-.person img:hover {
-  transform: scale(1.025);
-  box-shadow: 0 10px 30px rgba(198,161,91,.2);
+  padding: 5px;
+  margin-bottom: 20px;
 }
 
 .person h2 {
-  font-size: 24px;
+  font-size: 28px;
 }
 
-/* =================================
+/* =========================
    COUNTDOWN
-================================= */
+========================= */
 
 .countdown {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 14px;
   margin-top: 30px;
 }
 
 .time {
-  background: linear-gradient(145deg, #DDE5D2, var(--sage));
-  color: var(--forest);
-  padding: 20px;
+  background: var(--sage);
+  color: var(--deep);
+  padding: 18px;
   min-width: 85px;
   border-radius: 12px;
   border: 1px solid var(--gold);
@@ -406,41 +379,35 @@ button:hover, .btn:hover {
 
 .time strong {
   display: block;
-  font-family: 'Playfair Display', serif;
   font-size: 30px;
 }
 
-/* =================================
+/* =========================
    EVENT
-================================= */
+========================= */
 
 .event {
-  max-width: 680px;
-  margin: auto;
+  max-width: 650px;
+  margin: 30px auto 0;
   border: 1px solid var(--gold);
   padding: 35px 25px;
   border-radius: 15px;
   background: rgba(255,255,255,.035);
 }
 
-.event::before,
-.event::after {
-  content: "❖";
-  display: block;
-  color: var(--gold);
-  font-size: 22px;
-  margin: 10px;
+.event h2 {
+  font-size: 32px;
 }
 
-/* =================================
+/* =========================
    GALLERY
-================================= */
+========================= */
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
-  max-width: 900px;
+  max-width: 850px;
   margin: 30px auto 0;
 }
 
@@ -450,49 +417,45 @@ button:hover, .btn:hover {
   object-fit: cover;
   border-radius: 12px;
   border: 2px solid var(--gold);
-  padding: 4px;
-  background: white;
-  transition: .5s ease;
+  transition: transform .4s ease;
 }
 
 .gallery img:hover {
-  transform: scale(1.035);
+  transform: scale(1.025);
 }
 
-/* =================================
+/* =========================
    FOOTER
-================================= */
+========================= */
 
 footer {
   position: relative;
-  background: var(--deep-forest);
-  color: var(--gold-light);
-  padding: 75px 20px;
   overflow: hidden;
+  background: var(--deep);
+  color: var(--gold);
+  padding: 65px 20px;
 }
 
 footer h2 {
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
-/* =================================
-   MUSIC
-================================= */
+/* =========================
+   MUSIC BUTTON
+========================= */
 
 #musicButton {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 100;
+  z-index: 20;
   border-radius: 50%;
-  width: 58px;
-  height: 58px;
+  width: 55px;
+  height: 55px;
   padding: 0;
   margin: 0;
   font-size: 23px;
-  background: linear-gradient(145deg, var(--gold-light), var(--gold));
-  border: 2px solid var(--ivory);
-  box-shadow: 0 5px 20px rgba(0,0,0,.3);
+  box-shadow: 0 4px 15px rgba(0,0,0,.25);
 }
 
 #musicButton.playing {
@@ -501,37 +464,36 @@ footer h2 {
 
 @keyframes musicPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(198,161,91,.5);
+    box-shadow: 0 0 0 0 rgba(212,180,106,.3);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(198,161,91,0);
+    box-shadow: 0 0 0 10px rgba(212,180,106,0);
   }
 }
 
-/* =================================
+/* =========================
    RESPONSIVE
-================================= */
+========================= */
 
 @media(max-width:600px) {
   section {
     padding: 65px 16px;
   }
 
+  .hero {
+    background-attachment: scroll;
+  }
+
+  .hero-photo-frame {
+    height: 270px;
+  }
+
   .hero h1 {
-    font-size: 39px;
+    font-size: 43px;
   }
 
   .hero .small {
-    letter-spacing: 3px;
-  }
-
-  .corner {
-    width: 95px;
-    height: 95px;
-  }
-
-  .gallery {
-    gap: 9px;
+    letter-spacing: 4px;
   }
 
   .gallery img {
@@ -539,27 +501,16 @@ footer h2 {
   }
 
   .person img {
-    height: 330px;
+    height: 320px;
   }
 
-  .time {
-    min-width: 68px;
-    padding: 13px;
+  .bali-corner {
+    width: 85px;
+    height: 85px;
   }
 
-  .time strong {
-    font-size: 24px;
-  }
-
-  p {
-    font-size: 17px;
-  }
-
-  #musicButton {
-    width: 52px;
-    height: 52px;
-    right: 14px;
-    bottom: 14px;
+  .event {
+    padding: 25px 16px;
   }
 }
 
@@ -567,8 +518,9 @@ footer h2 {
   *,
   *::before,
   *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 </style>
@@ -576,130 +528,90 @@ footer h2 {
 
 <body>
 
-<!-- =================================
-     COVER
-================================= -->
+<!-- AUDIO -->
+<audio id="bgMusic" loop preload="auto" autoplay>
+  <source src="assets/musik1.mp3" type="audio/mpeg">
+  Browser Anda tidak mendukung pemutar audio.
+</audio>
 
+<!-- COVER -->
 <section class="hero" id="home">
 
   <!-- UKIRAN SUDUT KIRI ATAS -->
-  <div class="corner top-left">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <path d="M100 90 C120 85 140 95 150 110 C130 115 115 110 100 90"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
+  <div class="bali-corner top-left">
+    <svg viewBox="0 0 150 150">
+      <path d="M8 140 C18 95 42 65 80 12 C92 38 90 58 68 75 C48 92 25 105 8 140"/>
+      <path d="M18 132 C30 92 57 65 112 20 C105 53 85 78 58 92 C39 102 27 116 18 132"/>
+      <path d="M25 145 C30 108 53 88 88 72 C110 62 125 43 135 20"/>
+      <path d="M42 110 C25 92 27 66 48 49 C69 33 94 43 99 63 C105 82 83 101 63 94 C45 88 42 68 57 57 C70 47 84 55 84 67"/>
+      <path d="M55 125 C64 102 81 91 104 85 C122 80 135 65 143 48"/>
+      <path d="M7 140 C5 110 12 85 30 65"/>
     </svg>
   </div>
 
   <!-- UKIRAN SUDUT KANAN ATAS -->
-  <div class="corner top-right">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <path d="M100 90 C120 85 140 95 150 110 C130 115 115 110 100 90"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
+  <div class="bali-corner top-right">
+    <svg viewBox="0 0 150 150">
+      <path d="M8 140 C18 95 42 65 80 12 C92 38 90 58 68 75 C48 92 25 105 8 140"/>
+      <path d="M18 132 C30 92 57 65 112 20 C105 53 85 78 58 92 C39 102 27 116 18 132"/>
+      <path d="M25 145 C30 108 53 88 88 72 C110 62 125 43 135 20"/>
+      <path d="M42 110 C25 92 27 66 48 49 C69 33 94 43 99 63 C105 82 83 101 63 94 C45 88 42 68 57 57 C70 47 84 55 84 67"/>
+      <path d="M55 125 C64 102 81 91 104 85 C122 80 135 65 143 48"/>
     </svg>
   </div>
 
-  <!-- UKIRAN SUDUT KIRI BAWAH -->
-  <div class="corner bottom-left">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <path d="M100 90 C120 85 140 95 150 110 C130 115 115 110 100 90"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
-    </svg>
-  </div>
+  <div class="hero-content">
 
-  <!-- UKIRAN SUDUT KANAN BAWAH -->
-  <div class="corner bottom-right">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <path d="M100 90 C120 85 140 95 150 110 C130 115 115 110 100 90"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
-    </svg>
-  </div>
-
-  <div class="reveal">
     <p class="small">OM SWASTYASTU</p>
 
-    <svg class="bali-ornament" viewBox="0 0 400 100">
-      <path d="M10 50 Q65 5 120 50 Q65 95 10 50 M120 50 Q160 10 200 50 Q160 90 120 50 M200 50 Q240 10 280 50 Q240 90 200 50 M280 50 Q335 5 390 50 Q335 95 280 50"/>
-      <path d="M15 50 Q65 25 115 50 Q65 75 15 50 M125 50 Q160 30 195 50 Q160 70 125 50 M205 50 Q240 30 275 50 Q240 70 205 50 M285 50 Q335 25 385 50 Q335 75 285 50"/>
-      <circle cx="200" cy="50" r="9"/>
-      <circle cx="200" cy="50" r="18"/>
+    <!-- ORNAMEN TENGAH -->
+    <svg class="center-ornament" viewBox="0 0 440 90">
+      <path d="M10 45 Q75 -5 140 45 Q75 95 10 45 Z"/>
+      <path d="M10 45 Q75 15 140 45 Q75 75 10 45 Z"/>
+      <path d="M140 45 Q190 0 240 45 Q190 90 140 45 Z"/>
+      <path d="M240 45 Q290 0 340 45 Q290 90 240 45 Z"/>
+      <path d="M340 45 Q385 5 430 45 Q385 85 340 45 Z"/>
+      <circle cx="220" cy="45" r="17"/>
+      <circle cx="220" cy="45" r="27"/>
     </svg>
 
-    <p>Upacara Pawiwahan</p>
+    <p class="subtitle">Upacara Pawiwahan</p>
 
     <h1>Pageh Widiastra<br>& Ichita Dewi</h1>
 
-    <div class="cover-line"></div>
+    <div style="width:120px;height:1px;background:var(--gold);margin:25px auto;"></div>
 
-    <p class="cover-date">28 OKTOBER 2027</p>
+    <p class="hero-date">28 OKTOBER 2027</p>
 
-    <p style="margin-top:35px">Kepada Yth.</p>
+    <!-- SATU FOTO UTAMA -->
+    <div class="hero-photo-frame">
+      <img src="assets/foto-awal.jpg" alt="Foto Pageh dan Ichita">
+    </div>
+
+    <p class="guest-label">Kepada Yth.</p>
     <h2 id="guestName">Tamu Undangan</h2>
 
-    <button onclick="openInvitation()">BUKA UNDANGAN</button>
+    <button type="button" onclick="openInvitation()">
+      BUKA UNDANGAN
+    </button>
+
   </div>
 </section>
 
 <!-- OPENING -->
-
-<section class="section-light" id="opening">
-  <div class="reveal">
-    <div class="ornament-text">❖ ✦ ❖</div>
-
-    <h2>Om Swastyastu</h2>
-    <span class="balinese-script" lang="ban">ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ</span>
-
-    <svg class="bali-ornament" viewBox="0 0 400 70">
-      <path d="M5 35 Q60 0 100 35 Q60 70 5 35 M100 35 Q150 0 200 35 Q150 70 100 35 M200 35 Q250 0 300 35 Q250 70 200 35 M300 35 Q340 0 395 35 Q340 70 300 35"/>
-      <path d="M10 35 Q55 15 95 35 Q55 55 10 35 M105 35 Q150 15 195 35 Q150 55 105 35 M205 35 Q250 15 295 35 Q250 55 205 35 M305 35 Q345 15 390 35 Q345 55 305 35"/>
+<section class="section-light">
+  <div class="bali-corner top-left">
+    <svg viewBox="0 0 150 150">
+      <path d="M8 140 C18 95 42 65 80 12 C92 38 90 58 68 75 C48 92 25 105 8 140"/>
+      <path d="M18 132 C30 92 57 65 112 20 C105 53 85 78 58 92 C39 102 27 116 18 132"/>
+      <path d="M42 110 C25 92 27 66 48 49 C69 33 94 43 99 63 C105 82 83 101 63 94"/>
     </svg>
+  </div>
+
+  <div class="content reveal" id="opening">
+    <div class="ornament">❖ ✦ ❖</div>
+    <h2>Om Swastyastu</h2>
+    <div class="aksara">ᬒᬁ ᬲ᭄ᬯᬲ᭄ᬢ᭄ᬬᬲ᭄ᬢᬸ</div>
 
     <p>
       Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa,
@@ -711,46 +623,36 @@ footer h2 {
 </section>
 
 <!-- COUPLE -->
-
 <section class="section-dark">
-  <div class="reveal">
-    <div class="ornament-text">✦ ❖ ✦</div>
+  <div class="content reveal">
+    <div class="ornament">✦ ❖ ✦</div>
     <h2>Mempelai</h2>
 
-    <svg class="bali-ornament" viewBox="0 0 400 75">
-      <path d="M10 38 Q60 0 110 38 Q60 75 10 38 M110 38 Q160 0 200 38 Q160 75 110 38 M200 38 Q240 0 290 38 Q240 75 200 38 M290 38 Q340 0 390 38 Q340 75 290 38"/>
-      <circle cx="200" cy="38" r="12"/>
-      <circle cx="200" cy="38" r="22"/>
-    </svg>
-
     <div class="couple">
-      <div class="person reveal-left">
+
+      <div class="person">
         <img src="assets/foto3.jpg" alt="Mempelai pria">
         <h2>I Gede Pageh Widiastra, S.Kom</h2>
         <p>Putra dari</p>
         <p>Bapak I Made Windia, S.Pd & Ibu Ni Luh Putu Sudani Ekawati</p>
       </div>
 
-      <div class="person reveal-right">
+      <div class="person">
         <img src="assets/foto2.jpg" alt="Mempelai wanita">
         <h2>Sang Ayu Puti Ichita Dewi, S.Pd</h2>
         <p>Putri dari</p>
         <p>Bapak Ngakan Budiawan & Ibu Desak Witari</p>
       </div>
+
     </div>
   </div>
 </section>
 
 <!-- COUNTDOWN -->
-
 <section class="section-light">
-  <div class="reveal">
-    <div class="ornament-text">❖ ✦ ❖</div>
+  <div class="content reveal">
+    <div class="ornament">❖ ✦ ❖</div>
     <h2>Menuju Hari Bahagia</h2>
-
-    <svg class="bali-ornament" viewBox="0 0 400 65">
-      <path d="M5 32 Q60 0 110 32 Q60 65 5 32 M110 32 Q160 0 200 32 Q160 65 110 32 M200 32 Q240 0 290 32 Q240 65 200 32 M290 32 Q340 0 395 32 Q340 65 290 32"/>
-    </svg>
 
     <div class="countdown">
       <div class="time"><strong id="days">0</strong>Hari</div>
@@ -762,16 +664,10 @@ footer h2 {
 </section>
 
 <!-- EVENT -->
-
 <section class="section-dark">
-  <div class="reveal">
-    <div class="ornament-text">❖ ✦ ❖</div>
+  <div class="content reveal">
+    <div class="ornament">❖ ✦ ❖</div>
     <h2>Upacara Pawiwahan</h2>
-
-    <svg class="bali-ornament" viewBox="0 0 400 70">
-      <path d="M10 35 Q60 0 110 35 Q60 70 10 35 M110 35 Q160 0 200 35 Q160 70 110 35 M200 35 Q240 0 290 35 Q240 70 200 35 M290 35 Q340 0 390 35 Q340 70 290 35"/>
-      <circle cx="200" cy="35" r="10"/>
-    </svg>
 
     <div class="event">
       <h2>28 Oktober 2027</h2>
@@ -782,22 +678,17 @@ footer h2 {
       <a class="btn"
          href="https://maps.app.goo.gl/ftFSGkYhMKto3tFx6"
          target="_blank" rel="noopener">
-         LIHAT LOKASI
+        LIHAT LOKASI
       </a>
     </div>
   </div>
 </section>
 
 <!-- GALLERY -->
-
 <section class="section-light">
-  <div class="reveal">
-    <div class="ornament-text">✦ ❖ ✦</div>
+  <div class="content reveal">
+    <div class="ornament">✦ ❖ ✦</div>
     <h2>Our Gallery</h2>
-
-    <svg class="bali-ornament" viewBox="0 0 400 65">
-      <path d="M5 32 Q60 0 110 32 Q60 65 5 32 M110 32 Q160 0 200 32 Q160 65 110 32 M200 32 Q240 0 290 32 Q240 65 200 32 M290 32 Q340 0 395 32 Q340 65 290 32"/>
-    </svg>
 
     <div class="gallery">
       <img src="assets/gallery1.jpg" alt="Foto prewedding 1">
@@ -809,36 +700,25 @@ footer h2 {
 </section>
 
 <!-- RSVP -->
-
 <section class="section-dark">
-  <div class="reveal">
-    <div class="ornament-text">❖ ✦ ❖</div>
+  <div class="content reveal">
+    <div class="ornament">❖ ✦ ❖</div>
     <h2>Konfirmasi Kehadiran</h2>
     <p>Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
-
-    <svg class="bali-ornament" viewBox="0 0 400 65">
-      <path d="M5 32 Q60 0 110 32 Q60 65 5 32 M110 32 Q160 0 200 32 Q160 65 110 32 M200 32 Q240 0 290 32 Q240 65 200 32 M290 32 Q340 0 395 32 Q340 65 290 32"/>
-    </svg>
 
     <a class="btn"
        href="https://forms.gle/GANTI_LINK_FORM"
        target="_blank" rel="noopener">
-       ISI RSVP
+      ISI RSVP
     </a>
   </div>
 </section>
 
 <!-- WEDDING GIFT -->
-
 <section class="section-light">
-  <div class="reveal">
-    <div class="ornament-text">✦ ❖ ✦</div>
+  <div class="content reveal">
+    <div class="ornament">✦ ❖ ✦</div>
     <h2>Wedding Gift</h2>
-
-    <svg class="bali-ornament" viewBox="0 0 400 65">
-      <path d="M5 32 Q60 0 110 32 Q60 65 5 32 M110 32 Q160 0 200 32 Q160 65 110 32 M200 32 Q240 0 290 32 Q240 65 200 32 M290 32 Q340 0 395 32 Q340 65 290 32"/>
-    </svg>
-
     <p>Doa restu Anda merupakan hadiah terindah bagi kami.</p>
     <p>Apabila berkenan memberikan tanda kasih:</p>
     <p>Bank: [Nama Bank]</p>
@@ -848,82 +728,34 @@ footer h2 {
 </section>
 
 <!-- FOOTER -->
-
 <footer>
-
-  <!-- UKIRAN KIRI ATAS FOOTER -->
-  <div class="corner top-left">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
+  <div class="bali-corner top-left">
+    <svg viewBox="0 0 150 150">
+      <path d="M8 140 C18 95 42 65 80 12 C92 38 90 58 68 75 C48 92 25 105 8 140"/>
+      <path d="M18 132 C30 92 57 65 112 20 C105 53 85 78 58 92 C39 102 27 116 18 132"/>
+      <path d="M42 110 C25 92 27 66 48 49 C69 33 94 43 99 63 C105 82 83 101 63 94"/>
     </svg>
   </div>
 
-  <!-- UKIRAN KANAN ATAS FOOTER -->
-  <div class="corner top-right">
-    <svg viewBox="0 0 160 160">
-      <path d="M5 5 C45 10 65 35 75 70 C85 105 60 135 10 155"/>
-      <path d="M5 5 C35 25 45 55 35 85 C25 115 15 135 10 155"/>
-      <path d="M15 15 C45 10 75 15 105 35 C125 50 140 70 155 95"/>
-      <path d="M35 25 C55 15 80 25 90 45 C100 65 80 85 60 80 C40 75 35 55 45 40"/>
-      <path d="M45 40 C55 30 70 30 80 40 C90 50 85 65 70 70 C55 75 45 60 50 50"/>
-      <path d="M75 70 C95 55 115 40 155 20"/>
-      <path d="M60 90 C90 95 110 80 130 60"/>
-      <path d="M25 110 C45 95 60 95 75 105 C90 115 85 135 65 145"/>
-      <path d="M95 35 C105 20 125 10 150 5 C140 30 125 45 105 50"/>
-      <path d="M35 85 C50 100 65 110 85 110"/>
-      <path d="M15 130 C35 120 50 125 60 140"/>
-      <circle cx="62" cy="48" r="5"/>
-      <circle cx="80" cy="110" r="4"/>
-    </svg>
-  </div>
-
-  <div class="reveal">
-    <div class="ornament-text">❖ ✦ ❖</div>
-
-    <svg class="bali-ornament" viewBox="0 0 400 80">
-      <path d="M10 40 Q60 0 110 40 Q60 80 10 40 M110 40 Q160 0 200 40 Q160 80 110 40 M200 40 Q240 0 290 40 Q240 80 200 40 M290 40 Q340 0 390 40 Q340 80 290 40"/>
-      <circle cx="200" cy="40" r="12"/>
-      <circle cx="200" cy="40" r="22"/>
-    </svg>
-
+  <div class="content reveal">
+    <div class="ornament">❖ ✦ ❖</div>
     <h2>Pageh Widiastra & Ichita Dewi</h2>
     <p>Terima kasih atas doa dan restu Anda.</p>
-
-    <span class="balinese-script" lang="ban">ᬒᬁ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬒᬁ</span>
-
-    <p>Om Shanti Shanti Shanti Om</p>
+    <p>Om Santhi, Santhi, Santhi, Om</p>
+    <div class="aksara">ᬒᬁ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬰᬦ᭄ᬢᬶ ᬒᬁ</div>
   </div>
 </footer>
 
-<!-- MUSIC -->
-
-<audio id="bgMusic" loop preload="auto">
-  <source src="./assets/musik1.mp3" type="audio/mpeg">
-</audio>
-
-<button id="musicButton"
-        type="button"
-        onclick="toggleMusic()"
-        aria-label="Putar musik"
-        title="Putar / Jeda Musik">
+<!-- TOMBOL MUSIK -->
+<button id="musicButton" type="button"
+        onclick="toggleMusic()" aria-label="Putar musik">
   ♫
 </button>
 
 <script>
-
-/* COUNTDOWN */
+/* =========================
+   COUNTDOWN
+========================= */
 
 const weddingDate = new Date("2027-10-28T10:00:00+08:00");
 
@@ -931,7 +763,7 @@ function updateCountdown() {
   const diff = weddingDate.getTime() - Date.now();
 
   if (diff <= 0) {
-    ["days","hours","minutes","seconds"].forEach(id => {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "0";
     });
     return;
@@ -954,114 +786,115 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-/* BUKA UNDANGAN */
+/* =========================
+   BUKA UNDANGAN
+========================= */
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
 
 function openInvitation() {
+  // Memulai musik ketika pengunjung menekan tombol.
+  // Ini membantu mengatasi pemblokiran autoplay browser.
+  playMusic();
+
   document.getElementById("opening").scrollIntoView({
     behavior: "smooth"
   });
-
-  startMusic();
 }
 
 
-/* NAMA TAMU */
+/* =========================
+   NAMA TAMU DARI URL
+========================= */
 
 const params = new URLSearchParams(window.location.search);
 const guest = params.get("to");
 
 if (guest) {
-  document.getElementById("guestName").textContent = guest;
+  document.getElementById("guestName").textContent = guest.replace(/\+/g, " ");
 }
 
 
-/* ANIMASI SAAT SCROLL */
+/* =========================
+   PEMUTAR MUSIK
+========================= */
 
-const revealElements = document.querySelectorAll(
-  ".reveal, .reveal-left, .reveal-right"
-);
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("active");
-      } else {
-        entry.target.classList.remove("active");
-      }
-    });
-  },
-  {
-    threshold: 0.12
+async function playMusic() {
+  try {
+    await music.play();
+    musicButton.textContent = "Ⅱ";
+    musicButton.classList.add("playing");
+    musicButton.setAttribute("aria-label", "Jeda musik");
+  } catch (error) {
+    console.log("Autoplay diblokir browser:", error);
+    musicButton.textContent = "♫";
+    musicButton.classList.remove("playing");
   }
-);
+}
+
+async function toggleMusic() {
+  if (music.paused) {
+    await playMusic();
+  } else {
+    music.pause();
+    musicButton.textContent = "♫";
+    musicButton.classList.remove("playing");
+    musicButton.setAttribute("aria-label", "Putar musik");
+  }
+}
+
+// Coba putar otomatis ketika halaman dibuka.
+// Browser dapat meminta interaksi pengunjung terlebih dahulu.
+window.addEventListener("load", () => {
+  playMusic();
+});
+
+
+/* =========================
+   ANIMASI SAAT SCROLL
+========================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, {
+  threshold: 0.15
+});
 
 revealElements.forEach(element => {
   revealObserver.observe(element);
 });
 
 
-/* MUSIK */
+/* =========================
+   ANIMASI UKIRAN SAAT SCROLL
+========================= */
 
-const music = document.getElementById("bgMusic");
-const musicButton = document.getElementById("musicButton");
+const ornaments = document.querySelectorAll(".bali-corner");
 
-let musicStarted = false;
+const ornamentObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const paths = entry.target.querySelectorAll("path, circle, ellipse");
 
-function updateMusicButton() {
-  if (music.paused) {
-    musicButton.textContent = "♫";
-    musicButton.classList.remove("playing");
-    musicButton.setAttribute("aria-label", "Putar musik");
-  } else {
-    musicButton.textContent = "Ⅱ";
-    musicButton.classList.add("playing");
-    musicButton.setAttribute("aria-label", "Jeda musik");
-  }
-}
-
-async function startMusic() {
-  try {
-    await music.play();
-    musicStarted = true;
-    updateMusicButton();
-  } catch (error) {
-    console.log("Autoplay diblokir browser:", error);
-    updateMusicButton();
-  }
-}
-
-async function toggleMusic() {
-  try {
-    if (music.paused) {
-      await music.play();
-      musicStarted = true;
-    } else {
-      music.pause();
+      paths.forEach((path, index) => {
+        path.style.animationDelay = (index * 0.25) + "s, 5s";
+      });
     }
+  });
+}, {
+  threshold: 0.1
+});
 
-    updateMusicButton();
-
-  } catch (error) {
-    console.error("Musik gagal diputar:", error);
-    alert("Musik gagal diputar. Periksa file musik1.mp3 di folder assets.");
-  }
-}
-
-window.addEventListener("load", startMusic);
-
-function retryMusic() {
-  if (!musicStarted && music.paused) {
-    startMusic();
-  }
-}
-
-document.addEventListener("pointerdown", retryMusic, { once: true });
-document.addEventListener("keydown", retryMusic, { once: true });
-
-music.addEventListener("play", updateMusicButton);
-music.addEventListener("pause", updateMusicButton);
-
+ornaments.forEach(ornament => {
+  ornamentObserver.observe(ornament);
+});
 </script>
 
 </body>
